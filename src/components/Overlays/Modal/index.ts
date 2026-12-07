@@ -1,2 +1,6 @@
 export { Modal } from './Modal'
+export { ModalHeader } from './ModalHeader'
+export { ModalFooter } from './ModalFooter'
 export type { IModal, IModalConfig, IModalOpenRequestData } from './ModalTypes'
+export type { IModalHeaderProps } from './ModalHeader'
+export type { IModalFooterProps } from './ModalFooter'

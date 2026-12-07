@@ -76,6 +76,37 @@ modalOpen({
 - `footer`는 `content`와 동일하게 `(onClose) => ReactNode` 함수형을 지원해 내부 버튼에서 닫기를 처리할 수 있습니다.
 - `title`을 넘기면 `aria-labelledby`로 스크린리더에 제목이 연결됩니다.
 
+### ModalHeader / ModalFooter 슬롯 컴포넌트
+
+폼 상태(`isPending`, `handleSubmit` 등)가 모달 콘텐츠 컴포넌트 내부에 있을 때는 `config.title` / `config.footer` 대신 본문 컴포넌트 안에서 **`ModalHeader`와 `ModalFooter`를 선언적으로 작성**할 수 있습니다. 내부 Context Portal을 통해 상단 헤더와 하단 푸터 영역에 자동으로 고정 배치됩니다.
+
+```tsx
+import { ModalHeader, ModalFooter } from '@youngduck/yd-ui/Overlays'
+import { Button } from '@youngduck/yd-ui'
+
+function EditFormModal({ onClose }: { onClose: () => void }) {
+  const [isPending, setIsPending] = useState(false)
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <ModalHeader>프로필 수정</ModalHeader>
+      <div>폼 본문 영역 (스크롤 가능)</div>
+      <ModalFooter>
+        <Button type="button" variant="outlined" color="primary" size="full" onClick={onClose}>
+          취소
+        </Button>
+        <Button type="submit" variant="fill" color="primary" size="full" disabled={isPending}>
+          저장
+        </Button>
+      </ModalFooter>
+    </form>
+  )
+}
+```
+
+- `ModalHeader`를 사용하면 `aria-labelledby`도 자동으로 모달에 연결됩니다.
+- `Modal` 바깥에서 단독 렌더링(예: 단위 테스트)할 때는 폴백 마크업으로 안전하게 렌더됩니다.
+
 ## Sizes
 
 `config.size`로 sm / md / lg / xl 사이즈를 선택할 수 있습니다.
