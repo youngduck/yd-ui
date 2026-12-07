@@ -1,6 +1,8 @@
 import { Meta, StoryObj } from '@storybook/react'
 import { OverlayProvider } from '../OverlayProvider'
 import { useOverlay } from '../useOverlay'
+import { ModalHeader } from './ModalHeader'
+import { ModalFooter } from './ModalFooter'
 import { Button } from '../../Button/Button'
 import { copyCodeToClipboard } from '../../../storybook/utils'
 
@@ -17,7 +19,7 @@ const ModalPlayground = () => {
   const { modalOpen } = useOverlay()
 
   return (
-    <div className="w-[800px] h-[500px] flex items-center justify-center">
+    <div className="flex h-[500px] w-[800px] items-center justify-center">
       <Button
         size="lg"
         variant="fill"
@@ -33,9 +35,7 @@ const ModalPlayground = () => {
                 </Button>
               ),
             },
-            content: (
-              <p className="text-yds-b2 text-gray-300">배경 클릭, ESC 키, 닫기 버튼으로 닫을 수 있습니다.</p>
-            ),
+            content: <p className="text-yds-b2 text-gray-300">배경 클릭, ESC 키, 닫기 버튼으로 닫을 수 있습니다.</p>,
           })
         }
       >
@@ -128,15 +128,58 @@ export const Examples = {
           <div className="bg-background-secondary mb-8 rounded-lg p-8">
             <h2 className="text-yds-s1 mb-4 text-white">고정 헤더 / 푸터 (Sticky Header & Footer)</h2>
             <p className="text-yds-c1m mb-6 text-gray-300">
-              config에 title / footer를 넘기면 본문이 길어져도 제목은 상단, 버튼은 하단에 고정되고 가운데
-              본문만 스크롤됩니다.
+              config에 title / footer를 넘기거나, 본문 컴포넌트 내부에서 ModalHeader / ModalFooter 슬롯 컴포넌트를
+              선언하면 제목은 상단, 버튼은 하단에 고정되고 가운데 본문만 스크롤됩니다.
             </p>
-            <ModalStickyDemo />
+            <div className="flex flex-wrap gap-4">
+              <ModalStickyDemo />
+              <ModalSlotDemo />
+            </div>
           </div>
         </div>
       </div>
     )
   },
+}
+
+/** 슬롯 컴포넌트(ModalHeader / ModalFooter) 기반 고정 헤더·푸터 데모 */
+const ModalSlotDemo = () => {
+  const { modalOpen } = useOverlay()
+
+  return (
+    <Button
+      size="lg"
+      variant="outlined"
+      color="primary"
+      onClick={() =>
+        modalOpen({
+          config: { size: 'md' },
+          content: onClose => (
+            <div className="flex flex-col gap-4">
+              <ModalHeader>슬롯 고정 제목 영역</ModalHeader>
+              {Array.from({ length: 20 }, (_, i) => (
+                <p key={i} className="text-yds-b2 text-gray-300">
+                  {i + 1}. ModalHeader / ModalFooter는 Context Portal로 헤더·푸터 슬롯에 자동 배치됩니다.
+                </p>
+              ))}
+              <ModalFooter>
+                <div className="flex gap-2">
+                  <Button size="full" variant="outlined" color="primary" onClick={onClose}>
+                    취소
+                  </Button>
+                  <Button size="full" variant="fill" color="primary" onClick={onClose}>
+                    저장
+                  </Button>
+                </div>
+              </ModalFooter>
+            </div>
+          ),
+        })
+      }
+    >
+      슬롯 컴포넌트 모달 열기
+    </Button>
+  )
 }
 
 /** 고정 헤더/푸터 데모 (긴 본문 스크롤) */
@@ -199,9 +242,7 @@ const ModalSizesDemo = () => {
                 content: (
                   <div className="flex flex-col gap-4 p-4">
                     <h2 className="text-yds-s1 text-white">모달 사이즈: {size}</h2>
-                    <p className="text-yds-b2 text-gray-300">
-                      사이즈: {size} — 배경을 클릭하면 닫힙니다.
-                    </p>
+                    <p className="text-yds-b2 text-gray-300">사이즈: {size} — 배경을 클릭하면 닫힙니다.</p>
                   </div>
                 ),
               })
@@ -209,12 +250,7 @@ const ModalSizesDemo = () => {
           >
             모달 사이즈: {size}
           </Button>
-          <Button
-            size="lg"
-            variant="outlined"
-            color="primary"
-            onClick={() => copyCode('static', size)}
-          >
+          <Button size="lg" variant="outlined" color="primary" onClick={() => copyCode('static', size)}>
             소스코드 복사하기
           </Button>
         </div>
@@ -239,9 +275,7 @@ const ModalFunctionDemo = () => {
             content: onClose => (
               <div className="flex flex-col gap-4 p-4">
                 <h2 className="text-yds-s1 text-white">함수형 모달</h2>
-                <p className="text-yds-b2 text-gray-300">
-                  onClose 콜백을 받아서 내부 버튼으로 닫을 수 있습니다.
-                </p>
+                <p className="text-yds-b2 text-gray-300">onClose 콜백을 받아서 내부 버튼으로 닫을 수 있습니다.</p>
                 <div className="flex justify-end gap-2">
                   <Button size="lg" variant="outlined" color="primary" onClick={onClose}>
                     닫기
@@ -264,15 +298,9 @@ const ModalFunctionDemo = () => {
       >
         모달 열기
       </Button>
-      <Button
-        size="lg"
-        variant="outlined"
-        color="primary"
-        onClick={() => copyCode('function')}
-      >
+      <Button size="lg" variant="outlined" color="primary" onClick={() => copyCode('function')}>
         소스코드 복사하기
       </Button>
     </div>
   )
 }
-
