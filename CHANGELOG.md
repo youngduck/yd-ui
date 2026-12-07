@@ -1,3 +1,14 @@
+## [0.26.1] - 2026-12-07
+
+**Branch**: `ui-v0.26.1-모달슬롯컴포넌트추가`
+### 추가
+- feat: ModalHeader / ModalFooter 컨텍스트 포털 슬롯 컴포넌트 추가
+
+### 변경
+- docs: Modal 슬롯 컴포넌트 스토리북 예시 및 VitePress 가이드 추가
+- chore: Prettier endOfLine auto 설정 및 v0.26.1 버전 범프
+
+---
 ## [0.25.3] - 2026-11-17
 
 **Branch**: `ui-v0.25.3-README설치가이드보강`
