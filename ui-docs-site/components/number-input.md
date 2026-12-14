@@ -60,20 +60,22 @@ WAI-ARIA spinbutton 패턴을 따릅니다.
 | `Backspace` | 커서 앞이 콤마면 콤마를 건너뛰고 숫자 삭제 |
 | 숫자 입력 | 숫자 외 문자는 자동으로 걸러짐 |
 
+<!-- @generated:number-input — specs/number-input.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Props
 
-| Prop            | Type                              | Default   | Description                                    |
-|-----------------|-----------------------------------|-----------|------------------------------------------------|
-| `value`         | `string`                          | -         | 현재 값, 콤마 없는 숫자 문자열 (필수)          |
-| `onValueChange` | `(value: string) => void`         | -         | 값 변경 시 호출되는 콜백 (필수)                |
-| `min`           | `number`                          | -         | 최소값 (blur 시 보정, 방향키 하한)             |
-| `max`           | `number`                          | -         | 최대값 (blur 시 보정, 방향키 상한)             |
-| `step`          | `number`                          | `1`       | 방향키(↑/↓) 증감 단위                          |
-| `prefix`        | `string`                          | -         | 입력 앞 단위 문구                              |
-| `suffix`        | `string`                          | -         | 입력 뒤 단위 문구 (예: '원')                   |
-| `align`         | `'left' \| 'right'`               | `'right'` | 텍스트 정렬                                    |
-| `disabled`      | `boolean`                         | `false`   | 입력 필드 비활성화 여부                        |
-| `size`          | `'sm' \| 'md' \| 'lg' \| 'full'`  | `'md'`    | 입력 필드 너비 (200 / 300 / 400 / 100%)        |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | `'sm' \| 'md' \| 'lg' \| 'full'` | `'md'` | 입력 필드 너비<br>sm: 200px<br>md: 300px<br>lg: 400px<br>full: 부모 너비 100% |
+| `value` | `string` | - | 현재 값, 콤마 없는 숫자 문자열 (필수) |
+| `onValueChange` | `(value: string) => void` | - | 값 변경 시 호출되는 콜백 (필수) |
+| `min` | `number` | - | 최소값 (blur 시 보정, 방향키 하한) |
+| `max` | `number` | - | 최대값 (blur 시 보정, 방향키 상한) |
+| `step` | `number` | `1` | 방향키(↑/↓) 증감 단위 |
+| `prefix` | `string` | - | 입력 앞 단위 문구 |
+| `suffix` | `string` | - | 입력 뒤 단위 문구 (예: '원') |
+| `align` | `'left' \| 'right'` | `'right'` | 텍스트 정렬 |
+| `disabled` | `boolean` | `false` | 입력 필드 비활성화 여부 |
+<!-- @end:number-input -->
 
 NumberInput은 표준 HTML input 요소의 속성(`type`, `value`, `onChange`, `min`, `max`, `step`, `prefix`, `size` 제외)을 함께 지원합니다. 단위 문구는 스크린 리더에서 숨겨지므로(`aria-hidden`) `aria-label` 로 필드 의미를 지정하는 것을 권장합니다.
 

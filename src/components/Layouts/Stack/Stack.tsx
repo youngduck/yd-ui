@@ -4,31 +4,11 @@
  * 프로세스 설명: 화면마다 임의의 gap 값을 쓰지 않도록 sm/md/lg 세 가지 간격만 허용합니다
  */
 
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
+import { stackVariants } from './Stack.gen'
 
-const stackVariants = cva('yds-stack', {
-  variants: {
-    gap: {
-      sm: 'yds-stack-gap-sm',
-      md: 'yds-stack-gap-md',
-      lg: 'yds-stack-gap-lg',
-    },
-    align: {
-      start: 'yds-stack-align-start',
-      center: 'yds-stack-align-center',
-      end: 'yds-stack-align-end',
-      stretch: 'yds-stack-align-stretch',
-    },
-  },
-  defaultVariants: {
-    gap: 'md',
-    align: 'stretch',
-  },
-})
-
-// 타입 export
-export type StackGap = VariantProps<typeof stackVariants>['gap']
-export type StackAlign = VariantProps<typeof stackVariants>['align']
+// 변형·클래스는 specs/stack.yaml 에서 생성된다 (Stack.gen.ts).
+export type { StackAlign, StackGap } from './Stack.gen'
 
 type StackProps = React.ComponentPropsWithoutRef<'div'> & VariantProps<typeof stackVariants>
 

@@ -1,7 +1,8 @@
 import { Meta, StoryObj } from '@storybook/react'
-import { Inline, type InlineGap, type InlineAlign, type InlineJustify } from './Inline'
+import { Inline } from './Inline'
 import { Chips } from '../../Chips/Chips'
 import { Button } from '../../Button/Button'
+import { inlineArgTypes } from './Inline.gen'
 
 const meta: Meta<typeof Inline> = {
   title: 'Components/Layout/Inline',
@@ -31,21 +32,7 @@ YD-UI 디자인 시스템의 수평 나열 레이아웃 컴포넌트입니다.
   },
   tags: ['autodocs'],
   argTypes: {
-    gap: {
-      options: ['sm', 'md', 'lg'] as InlineGap[],
-      control: { type: 'select' },
-      description: '자식 사이 수평 간격 (4 / 8 / 16px)',
-    },
-    align: {
-      options: ['start', 'center', 'end'] as InlineAlign[],
-      control: { type: 'select' },
-      description: '교차축(세로) 정렬',
-    },
-    justify: {
-      options: ['start', 'center', 'end', 'between'] as InlineJustify[],
-      control: { type: 'select' },
-      description: '주축(가로) 정렬',
-    },
+    ...inlineArgTypes,
   },
 }
 

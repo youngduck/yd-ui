@@ -1,0 +1,65 @@
+# Input 단일 소스. 변형·토큰·Props 표는 여기서만 고친다. 동작(상태·이벤트·키보드)은 Input.tsx 에서 고친다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/components/Inputs/Input/Input.gen.ts  cva · 타입 · Storybook argTypes
+#   src/styles/token.semantic.css             @generated:input 영역의 토큰
+#   ui-docs-site/components/input.md          @generated 영역(Props 표)
+name: Input
+description: 한 줄 텍스트 입력. search 는 앞에 검색 아이콘이 붙는다.
+source: src/components/Inputs/Input/Input.tsx
+className: yds-input
+variants:
+  size:
+    description: 입력 필드 너비
+    default: md
+    options:
+      sm: { class: yds-input-sm, description: 200px }
+      md: { class: yds-input-md, description: 300px }
+      lg: { class: yds-input-lg, description: 400px }
+      full: { class: yds-input-full, description: 부모 너비 100% }
+  color:
+    description: 테두리·텍스트·placeholder·아이콘 색상
+    default: primary-100
+    options:
+      white: { class: yds-input-white }
+      primary-400: { class: yds-input-primary-400 }
+      primary-100: { class: yds-input-primary-100 }
+  variant:
+    description: 입력 필드 모양
+    default: input
+    options:
+      search: { class: yds-input-variant-search, description: 검색 아이콘 포함 }
+      input: { class: yds-input-variant-input, description: 기본 입력 }
+parts:
+  wrapper:
+    className: yds-input-wrapper
+    variants:
+      color:
+        default: primary-100
+        options:
+          white: yds-input-wrapper-white
+          primary-400: yds-input-wrapper-primary-400
+          primary-100: yds-input-wrapper-primary-100
+tokens:
+  - group: Input Tokens
+    vars:
+      --color-input-text: var(--color-white)
+      --color-input-white: var(--color-white)
+      --color-input-primary-400: var(--color-primary-400)
+      --color-input-primary-100: var(--color-primary-100)
+  - group: Input Spacing Tokens
+    vars:
+      --input-height: 48px
+      --input-size-sm-width: 200px
+      --input-size-md-width: 300px
+      --input-size-lg-width: 400px
+      --input-padding-x: 12px
+      --input-search-padding-left: 40px
+      --input-border-width: var(--yds-border-width)
+      --input-border-radius: var(--yds-border-radius)
+      --input-typography-font-size: var(--font-size-yds-b2)
+      --input-typography-line-height: var(--line-height-yds-b2)
+      --input-typography-font-weight: var(--font-weight-yds-b2)
+      --input-typography-font-family: var(--font-yds-wanted)
+props:
+  - { name: disabled, type: boolean, default: "false", description: 비활성화 상태 }
+  - { name: className, type: string, default: "''", description: 추가 CSS 클래스 }

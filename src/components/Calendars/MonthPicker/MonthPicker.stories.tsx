@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Meta, StoryObj } from '@storybook/react'
-import { MonthPicker, type MonthPickerSize } from './MonthPicker'
+import { MonthPicker } from './MonthPicker'
+import { monthPickerArgTypes } from './MonthPicker.gen'
 
 const meta: Meta<typeof MonthPicker> = {
   title: 'Components/Calendar/MonthPicker',
@@ -30,11 +31,7 @@ YD-UI 디자인 시스템의 연+월 선택 달력 컴포넌트입니다.
   },
   tags: ['autodocs'],
   argTypes: {
-    size: {
-      options: ['sm', 'md', 'lg', 'full'] as MonthPickerSize[],
-      control: { type: 'select' },
-      description: '트리거 너비 사이즈',
-    },
+    ...monthPickerArgTypes,
     value: {
       control: false,
       description: '현재 선택된 값 (YYYY-MM 형식, 제어 컴포넌트)',

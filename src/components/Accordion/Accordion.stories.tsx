@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Meta, StoryObj } from '@storybook/react'
 import { Accordion, type AccordionVariant, type AccordionItem } from './Accordion'
 import { copyCodeToClipboard } from '../../storybook/utils'
+import { accordionArgTypes } from './Accordion.gen'
 
 const FAQ_ITEMS: AccordionItem[] = [
   {
@@ -75,11 +76,7 @@ YD-UI 디자인 시스템의 아코디언 컴포넌트입니다.
   },
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      options: ['outlined', 'filled'] as AccordionVariant[],
-      control: { type: 'radio' },
-      description: '영역 구분 방식 (테두리 / 배경)',
-    },
+    ...accordionArgTypes,
     type: {
       options: ['single', 'multiple'],
       control: { type: 'radio' },

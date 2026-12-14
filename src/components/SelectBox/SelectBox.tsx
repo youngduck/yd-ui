@@ -5,27 +5,15 @@
  */
 
 import { Check, ChevronDown, Search } from 'lucide-react'
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
+import { selectBoxVariants } from './SelectBox.gen' // 변형·클래스는 specs/select-box.yaml 에서 생성된다
 import { useSelectBox } from './hooks/useSelectBox'
 import { useId } from 'react'
 
-const wrapperVariants = cva('relative h-12', {
-  variants: {
-    size: {
-      sm: 'w-[200px]',
-      md: 'w-[300px]',
-      lg: 'w-[400px]',
-      full: 'w-full',
-    },
-  },
-  defaultVariants: {
-    size: 'full',
-  },
-})
 export type SelectBoxProps = {
   selectBoxHook: ReturnType<typeof useSelectBox>
   label?: string
-} & VariantProps<typeof wrapperVariants>
+} & VariantProps<typeof selectBoxVariants>
 
 export function SelectBox({ size, selectBoxHook, label }: SelectBoxProps) {
   const {
@@ -53,7 +41,7 @@ export function SelectBox({ size, selectBoxHook, label }: SelectBoxProps) {
   const labelId = useId()
 
   return (
-    <div className={wrapperVariants({ size })} ref={containerRef}>
+    <div className={selectBoxVariants({ size })} ref={containerRef}>
       {label && (
         <span id={labelId} className="sr-only">
           {label}

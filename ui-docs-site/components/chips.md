@@ -98,13 +98,15 @@ Chips는 두 가지 variant를 지원합니다.
 </div>
 ```
 
+<!-- @generated:chips — specs/chips.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Props
 
-| Prop       | Type           | Default | Description      |
-|------------|----------------|---------|------------------|
-| `variant`  | `'fill' \| 'outlined'` | `'fill'` | 칩 스타일 variant |
-| `color`    | `'primary'`     | `'primary'` | 칩 색상 |
-| `children` | `React.ReactNode` | -     | 칩 내용       |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `'fill' \| 'outlined'` | `'fill'` | 칩 스타일<br>fill: 채운 칩<br>outlined: 테두리 칩 |
+| `color` | `'primary'` | `'primary'` | 칩 색상<br>primary: 브랜드 노랑 |
+| `children` | `React.ReactNode` | - | 칩 내용 |
+<!-- @end:chips -->
 
 Chips는 표준 HTML div 요소의 모든 속성을 지원합니다. width는 내용에 따라 자동으로 조정되며, variant와 color prop으로만 스타일을 제어합니다.
 

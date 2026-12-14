@@ -1,19 +1,12 @@
 import { Meta, StoryObj } from '@storybook/react'
 import { SelectBox } from './SelectBox'
 import { useSelectBox } from './hooks/useSelectBox'
+import { selectBoxArgTypes } from './SelectBox.gen'
 
 const meta: Meta<typeof SelectBox> = {
   component: SelectBox,
   argTypes: {
-    size: {
-      options: ['sm', 'md', 'lg', 'full'],
-      control: { type: 'select' },
-      description: '셀렉트박스 너비',
-      table: {
-        type: { summary: "'sm' | 'md' | 'lg' | 'full'" },
-        defaultValue: { summary: "'full'" },
-      },
-    },
+    ...selectBoxArgTypes,
     label: {
       control: 'text',
       description: '접근성 라벨 (스크린리더용)',

@@ -42,13 +42,15 @@ function App() {
 </Inline>
 ```
 
+<!-- @generated:inline — specs/inline.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Props
 
-| Prop      | Type                                          | Default    | Description        |
-|-----------|-----------------------------------------------|------------|--------------------|
-| `gap`     | `'sm' \| 'md' \| 'lg'`                        | `'md'`     | 자식 사이 수평 간격 |
-| `align`   | `'start' \| 'center' \| 'end'`                | `'center'` | 교차축(세로) 정렬  |
-| `justify` | `'start' \| 'center' \| 'end' \| 'between'`   | `'start'`  | 주축(가로) 정렬    |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `gap` | `'sm' \| 'md' \| 'lg'` | `'md'` | 자식 사이 수평 간격<br>sm: 4px<br>md: 8px<br>lg: 16px |
+| `align` | `'start' \| 'center' \| 'end'` | `'center'` | 교차축(세로) 정렬 |
+| `justify` | `'start' \| 'center' \| 'end' \| 'between'` | `'start'` | 주축(가로) 정렬 |
+<!-- @end:inline -->
 
 Inline은 표준 HTML div 요소의 모든 속성을 지원합니다.
 

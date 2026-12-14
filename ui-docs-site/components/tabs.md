@@ -159,17 +159,19 @@ Tabs는 WAI-ARIA radiogroup 패턴을 따릅니다.
 | `Home` | 첫 번째 탭 선택 |
 | `End` | 마지막 탭 선택 |
 
+<!-- @generated:tabs — specs/tabs.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Props
 
-| Prop            | Type                          | Default | Description                       |
-|-----------------|-------------------------------|---------|-----------------------------------|
-| `options`       | `TabOption[]`                 | -       | 탭 항목 목록 (필수)               |
-| `defaultValue`  | `string`                      | -       | 처음 선택해둘 값 (비제어 모드)    |
-| `value`         | `string`                      | -       | 현재 선택된 값. 주면 제어 모드    |
-| `onValueChange` | `(value: string) => void`     | -       | 값 변경 시 호출 (두 모드 모두)    |
-| `size`          | `'sm' \| 'md' \| 'lg'`        | `'md'`  | 탭 사이즈                         |
-| `variant`       | `'segmented' \| 'underline'`  | `'segmented'` | 탭 모양 (테두리 / 하단 표시선) |
-| `aria-label`    | `string`                      | `'탭'`  | radiogroup 라벨                   |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `'segmented' \| 'underline'` | `'segmented'` | 탭 모양<br>segmented: 테두리 컨테이너 안에서 선택 — Segmented Control 모양 (기본)<br>underline: 하단 구분선 위의 표시선으로 선택 |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 탭 크기 (높이는 48px 고정, 글자 크기만 바뀜) |
+| `options` | `TabOption[]` | - | 탭 항목 목록 (필수) |
+| `defaultValue` | `string` | - | 처음 선택해둘 값 (비제어 모드) |
+| `value` | `string` | - | 현재 선택된 값. 주면 제어 모드 |
+| `onValueChange` | `(value: string) => void` | - | 값 변경 시 호출 (두 모드 모두) |
+| `aria-label` | `string` | `'탭'` | radiogroup 라벨 |
+<!-- @end:tabs -->
 
 `TabOption` 타입은 다음과 같습니다.
 

@@ -74,15 +74,17 @@ function App() {
 }
 ```
 
+<!-- @generated:input — specs/input.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `variant` | `'search' \| 'input'` | `'input'` | 입력 필드 variant |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'full'` | `'md'` | 입력 필드 크기 |
-| `color` | `'white' \| 'primary-400' \| 'primary-100'` | `'primary-100'` | 입력 필드 색상 |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'full'` | `'md'` | 입력 필드 너비<br>sm: 200px<br>md: 300px<br>lg: 400px<br>full: 부모 너비 100% |
+| `color` | `'white' \| 'primary-400' \| 'primary-100'` | `'primary-100'` | 테두리·텍스트·placeholder·아이콘 색상 |
+| `variant` | `'search' \| 'input'` | `'input'` | 입력 필드 모양<br>search: 검색 아이콘 포함<br>input: 기본 입력 |
 | `disabled` | `boolean` | `false` | 비활성화 상태 |
 | `className` | `string` | `''` | 추가 CSS 클래스 |
+<!-- @end:input -->
 
 Input은 표준 HTML input 요소의 모든 속성을 지원합니다 (size, color 제외).
 

@@ -1,0 +1,53 @@
+# NumberInput 단일 소스. 변형·토큰·Props 표는 여기서만 고친다. 동작(상태·이벤트·키보드)은 NumberInput.tsx 에서 고친다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/components/Inputs/NumberInput/NumberInput.gen.ts  cva · 타입 · Storybook argTypes
+#   src/styles/token.semantic.css                         @generated:number-input 영역의 토큰
+#   ui-docs-site/components/number-input.md               @generated 영역(Props 표)
+name: NumberInput
+description: 숫자 전용 입력. 천 단위 콤마와 앞뒤 단위 문구를 붙인다.
+source: src/components/Inputs/NumberInput/NumberInput.tsx
+className: yds-number-input
+variants:
+  size:
+    description: 입력 필드 너비
+    default: md
+    options:
+      sm: { class: yds-number-input-sm, description: 200px }
+      md: { class: yds-number-input-md, description: 300px }
+      lg: { class: yds-number-input-lg, description: 400px }
+      full: { class: yds-number-input-full, description: 부모 너비 100% }
+tokens:
+  - group: NumberInput Spacing Tokens
+    vars:
+      --number-input-height: 48px
+      --number-input-size-sm-width: 200px
+      --number-input-size-md-width: 300px
+      --number-input-size-lg-width: 400px
+      --number-input-padding-x: 12px
+      --number-input-gap: 8px
+      --number-input-border-width: var(--yds-border-width)
+      --number-input-border-radius: var(--yds-border-radius)
+      --number-input-typography-font-size: var(--font-size-yds-b2)
+      --number-input-typography-line-height: var(--line-height-yds-b2)
+      --number-input-typography-font-weight: var(--font-weight-yds-b2)
+      --number-input-typography-font-family: var(--font-yds-wanted)
+      --number-input-affix-typography-font-size: var(--font-size-yds-c1m)
+      --number-input-affix-typography-line-height: var(--line-height-yds-c1m)
+      --number-input-affix-typography-font-weight: var(--font-weight-yds-c1m)
+  - group: NumberInput Color Tokens
+    vars:
+      --color-number-input-border: var(--color-border-primary-light)
+      --color-number-input-text: var(--color-white)
+      --color-number-input-placeholder: var(--color-secondary-50)
+      --color-number-input-affix-text: var(--color-font-primary-light)
+      --color-number-input-focus-ring: var(--color-white)
+props:
+  - { name: value, type: string, default: "-", description: "현재 값, 콤마 없는 숫자 문자열 (필수)" }
+  - { name: onValueChange, type: "(value: string) => void", default: "-", description: 값 변경 시 호출되는 콜백 (필수) }
+  - { name: min, type: number, default: "-", description: "최소값 (blur 시 보정, 방향키 하한)" }
+  - { name: max, type: number, default: "-", description: "최대값 (blur 시 보정, 방향키 상한)" }
+  - { name: step, type: number, default: "1", description: 방향키(↑/↓) 증감 단위 }
+  - { name: prefix, type: string, default: "-", description: 입력 앞 단위 문구 }
+  - { name: suffix, type: string, default: "-", description: "입력 뒤 단위 문구 (예: '원')" }
+  - { name: align, type: "'left' | 'right'", default: "'right'", description: 텍스트 정렬 }
+  - { name: disabled, type: boolean, default: "false", description: 입력 필드 비활성화 여부 }

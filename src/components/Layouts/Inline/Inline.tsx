@@ -4,38 +4,11 @@
  * 프로세스 설명: 버튼 그룹, 칩 목록, 필터 바처럼 가로로 흐르는 요소 배치에 사용합니다
  */
 
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
+import { inlineVariants } from './Inline.gen'
 
-const inlineVariants = cva('yds-inline', {
-  variants: {
-    gap: {
-      sm: 'yds-inline-gap-sm',
-      md: 'yds-inline-gap-md',
-      lg: 'yds-inline-gap-lg',
-    },
-    align: {
-      start: 'yds-inline-align-start',
-      center: 'yds-inline-align-center',
-      end: 'yds-inline-align-end',
-    },
-    justify: {
-      start: 'yds-inline-justify-start',
-      center: 'yds-inline-justify-center',
-      end: 'yds-inline-justify-end',
-      between: 'yds-inline-justify-between',
-    },
-  },
-  defaultVariants: {
-    gap: 'md',
-    align: 'center',
-    justify: 'start',
-  },
-})
-
-// 타입 export
-export type InlineGap = VariantProps<typeof inlineVariants>['gap']
-export type InlineAlign = VariantProps<typeof inlineVariants>['align']
-export type InlineJustify = VariantProps<typeof inlineVariants>['justify']
+// 변형·클래스는 specs/inline.yaml 에서 생성된다 (Inline.gen.ts).
+export type { InlineAlign, InlineGap, InlineJustify } from './Inline.gen'
 
 type InlineProps = React.ComponentPropsWithoutRef<'div'> & VariantProps<typeof inlineVariants>
 

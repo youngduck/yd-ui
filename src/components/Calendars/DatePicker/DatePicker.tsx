@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
+import { datePickerVariants } from './DatePicker.gen'
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
 import { usePickerDropdown } from '../hooks/usePickerDropdown'
 import {
@@ -13,22 +14,8 @@ import {
   parseDateValue,
 } from '../utils/calendarDate'
 
-const datePickerVariants = cva('yds-calendar', {
-  variants: {
-    size: {
-      sm: 'yds-calendar-sm',
-      md: 'yds-calendar-md',
-      lg: 'yds-calendar-lg',
-      full: 'yds-calendar-full',
-    },
-  },
-  defaultVariants: {
-    size: 'md',
-  },
-})
-
-// 타입 export
-export type DatePickerSize = VariantProps<typeof datePickerVariants>['size']
+// 변형·클래스는 specs/date-picker.yaml 에서 생성된다 (DatePicker.gen.ts).
+export type { DatePickerSize } from './DatePicker.gen'
 
 const GRID_COLS = 7
 // 항상 6주(42칸) 고정 그리드로 렌더링해 월 이동 시 패널 높이가 변하지 않도록 함

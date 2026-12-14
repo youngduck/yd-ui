@@ -1,55 +1,17 @@
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
+import { chipsVariants } from './Chips.gen'
 
-const chipsVariants = cva('yds-chips', {
-  variants: {
-    variant: {
-      fill: '',
-      outlined: 'bg-transparent border-2',
-    },
-    color: {
-      primary: '',
-    },
-  },
-  compoundVariants: [
-    // Fill
-    {
-      variant: 'fill',
-      color: 'primary',
-      class: 'yds-chips-fill-primary',
-    },
-    // Outlined
-    {
-      variant: 'outlined',
-      color: 'primary',
-      class: 'yds-chips-outlined-primary',
-    },
-  ],
-  defaultVariants: {
-    variant: 'fill',
-    color: 'primary',
-  },
-})
-
-// 타입 export
-export type ChipsVariant = VariantProps<typeof chipsVariants>['variant']
-export type ChipsColor = VariantProps<typeof chipsVariants>['color']
+// 변형·클래스는 specs/chips.yaml 에서 생성된다 (Chips.gen.ts).
+export type { ChipsColor, ChipsVariant } from './Chips.gen'
 
 type ChipsProps = {
   children: React.ReactNode
 } & React.ComponentPropsWithoutRef<'div'> &
   VariantProps<typeof chipsVariants>
 
-export function Chips({
-  variant,
-  color,
-  children,
-  ...props
-}: ChipsProps) {
+export function Chips({ variant, color, children, ...props }: ChipsProps) {
   return (
-    <div
-      className={chipsVariants({ variant, color })}
-      {...props}
-    >
+    <div className={chipsVariants({ variant, color })} {...props}>
       {children}
     </div>
   )

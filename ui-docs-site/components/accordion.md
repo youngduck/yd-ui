@@ -197,18 +197,20 @@ Accordion 은 높이 전환을 위해 접힌 본문도 DOM 에 남겨둡니다. 
 
 `prefers-reduced-motion: reduce` 를 설정한 사용자에게는 전환 애니메이션이 제거됩니다.
 
+<!-- @generated:accordion — specs/accordion.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Props
 
-| Prop            | Type                              | Default    | Description                                  |
-|-----------------|-----------------------------------|------------|----------------------------------------------|
-| `items`         | `AccordionItem[]`                 | -          | 아코디언 항목 목록 (필수)                    |
-| `defaultValue`  | `string[]`                        | `[]`       | 처음부터 펼쳐둘 값 목록 (비제어 모드)        |
-| `value`         | `string[]`                        | -          | 현재 펼쳐진 값 목록. 주면 제어 모드가 된다   |
-| `onValueChange` | `(value: string[]) => void`       | -          | 값 변경 시 호출되는 콜백 (두 모드 모두 호출) |
-| `type`          | `'single' \| 'multiple'`          | `'single'` | 동시에 펼칠 수 있는 항목 수                  |
-| `variant`       | `'outlined' \| 'filled'`          | `'outlined'` | 영역 구분 방식 (테두리 / 배경)             |
-| `headingLevel`  | `2 \| 3 \| 4 \| 5 \| 6`            | `3`        | 헤더에 사용할 제목 레벨                      |
-| `lazy`          | `boolean`                         | `false`    | 펼치기 전까지 본문을 렌더하지 않음           |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `'outlined' \| 'filled'` | `'outlined'` | 영역 구분 방식<br>outlined: 테두리로 영역을 구분 (기본)<br>filled: 배경색으로 영역을 구분 |
+| `items` | `AccordionItem[]` | - | 아코디언 항목 목록 (필수) |
+| `defaultValue` | `string[]` | `[]` | 처음부터 펼쳐둘 값 목록 (비제어 모드) |
+| `value` | `string[]` | - | 현재 펼쳐진 값 목록. 주면 제어 모드가 된다 |
+| `onValueChange` | `(value: string[]) => void` | - | 값 변경 시 호출되는 콜백 (두 모드 모두 호출) |
+| `type` | `'single' \| 'multiple'` | `'single'` | 동시에 펼칠 수 있는 항목 수 |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | 헤더에 사용할 제목 레벨 |
+| `lazy` | `boolean` | `false` | 펼치기 전까지 본문을 렌더하지 않음 |
+<!-- @end:accordion -->
 
 `AccordionItem` 타입은 다음과 같습니다.
 

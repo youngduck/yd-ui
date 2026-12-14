@@ -5,57 +5,19 @@
  */
 
 import React from 'react'
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
+import { inputVariants, inputWrapperVariants } from './Input.gen'
 import { Search } from 'lucide-react'
 
-const wrapperVariants = cva('yds-input-wrapper', {
-  variants: {
-    color: {
-      white: 'yds-input-wrapper-white',
-      'primary-400': 'yds-input-wrapper-primary-400',
-      'primary-100': 'yds-input-wrapper-primary-100',
-    },
-  },
-  defaultVariants: {
-    color: 'primary-100',
-  },
-})
-
-const inputVariants = cva('yds-input', {
-  variants: {
-    size: {
-      sm: 'yds-input-sm',
-      md: 'yds-input-md',
-      lg: 'yds-input-lg',
-      full: 'yds-input-full',
-    },
-    color: {
-      white: 'yds-input-white',
-      'primary-400': 'yds-input-primary-400',
-      'primary-100': 'yds-input-primary-100',
-    },
-    variant: {
-      search: 'yds-input-variant-search',
-      input: 'yds-input-variant-input',
-    },
-  },
-  defaultVariants: {
-    size: 'md',
-    color: 'primary-100',
-    variant: 'input',
-  },
-})
-
-export type InputSize = VariantProps<typeof inputVariants>['size']
-export type InputColor = VariantProps<typeof inputVariants>['color']
-export type InputVariant = VariantProps<typeof inputVariants>['variant']
+// 변형·클래스는 specs/input.yaml 에서 생성된다 (Input.gen.ts).
+export type { InputColor, InputSize, InputVariant } from './Input.gen'
 
 export type InputProps = {} & Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'color'> &
   VariantProps<typeof inputVariants>
 
 export function Input({ size, color, variant, disabled, className = '', ...props }: InputProps) {
   return (
-    <div className={`${wrapperVariants({ color })} ${className}`}>
+    <div className={`${inputWrapperVariants({ color })} ${className}`}>
       <input className={inputVariants({ size, color, variant })} disabled={disabled} {...props} />
       {/* 아이콘은 input 뒤에 위치해야 input:disabled + 형제 선택자로 투명도가 동기화됨 (absolute 라 시각 위치는 동일) */}
       {variant === 'search' && <Search aria-hidden className="yds-input-icon" />}

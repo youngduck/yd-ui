@@ -165,13 +165,15 @@ const selectBoxHook = useSelectBox({
 | `itemToString` | `(option: SelectBoxOption) => string` | `opt => opt.value` | 옵션을 문자열로 변환 |
 | `getValue` | `(option: SelectBoxOption) => string` | `opt => opt.value` | 옵션의 value 추출 |
 
+<!-- @generated:selectbox — specs/select-box.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## SelectBox Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `selectBoxHook` | `ReturnType<typeof useSelectBox>` | **필수** | useSelectBox hook 반환값 |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'full'` | `'full'` | 선택박스 크기 |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'full'` | `'full'` | 선택박스 너비<br>sm: 200px<br>md: 300px<br>lg: 400px<br>full: 부모 너비 100% |
+| `selectBoxHook` | `ReturnType<typeof useSelectBox>` | - | useSelectBox hook 반환값 (필수) |
 | `label` | `string` | - | 접근성 레이블 (sr-only로 표시) |
+<!-- @end:selectbox -->
 
 ## 타입
 

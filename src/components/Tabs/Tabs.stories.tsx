@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Meta, StoryObj } from '@storybook/react'
 import { Tabs, type TabsSize, type TabsVariant, type TabOption } from './Tabs'
 import { copyCodeToClipboard } from '../../storybook/utils'
+import { tabsArgTypes } from './Tabs.gen'
 
 const REGION_OPTIONS: TabOption[] = [
   { label: '전체', value: 'all' },
@@ -74,16 +75,7 @@ YD-UI 디자인 시스템의 탭 컴포넌트입니다.
   },
   tags: ['autodocs'],
   argTypes: {
-    size: {
-      options: ['sm', 'md', 'lg'] as TabsSize[],
-      control: { type: 'select' },
-      description: '탭 사이즈',
-    },
-    variant: {
-      options: ['segmented', 'underline'] as TabsVariant[],
-      control: { type: 'select' },
-      description: '탭 표시 스타일',
-    },
+    ...tabsArgTypes,
     value: {
       control: false,
       description: '현재 선택된 값 (제어 모드). 주지 않으면 비제어로 동작합니다',

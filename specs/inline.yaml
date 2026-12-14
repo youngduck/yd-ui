@@ -1,0 +1,38 @@
+# Inline 단일 소스. 변형·토큰·Props 표는 여기서만 고친다. 동작(상태·이벤트·키보드)은 Inline.tsx 에서 고친다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/components/Layouts/Inline/Inline.gen.ts  cva · 타입 · Storybook argTypes
+#   src/styles/token.semantic.css                @generated:inline 영역의 토큰
+#   ui-docs-site/components/inline.md            @generated 영역(Props 표)
+name: Inline
+description: 자식을 가로로 나란히 놓는 레이아웃.
+source: src/components/Layouts/Inline/Inline.tsx
+className: yds-inline
+variants:
+  gap:
+    description: 자식 사이 수평 간격
+    default: md
+    options:
+      sm: { class: yds-inline-gap-sm, description: 4px }
+      md: { class: yds-inline-gap-md, description: 8px }
+      lg: { class: yds-inline-gap-lg, description: 16px }
+  align:
+    description: 교차축(세로) 정렬
+    default: center
+    options:
+      start: yds-inline-align-start
+      center: yds-inline-align-center
+      end: yds-inline-align-end
+  justify:
+    description: 주축(가로) 정렬
+    default: start
+    options:
+      start: yds-inline-justify-start
+      center: yds-inline-justify-center
+      end: yds-inline-justify-end
+      between: yds-inline-justify-between
+tokens:
+  - group: Inline Spacing Tokens
+    vars:
+      --inline-gap-sm: var(--spacing-1)
+      --inline-gap-md: var(--spacing-2)
+      --inline-gap-lg: var(--spacing-4)

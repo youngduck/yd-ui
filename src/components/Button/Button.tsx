@@ -1,50 +1,9 @@
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
 
-const buttonVariants = cva('yds-button', {
-  variants: {
-    size: {
-      sm: 'w-20',
-      md: 'w-[120px]',
-      lg: 'w-40',
-      full: 'w-full',
-    },
-    variant: {
-      fill: '',
-      outlined: 'bg-transparent border-2',
-    },
-    color: {
-      primary: '',
-    },
-    disabled: {
-      true: 'opacity-50 cursor-not-allowed',
-    },
-  },
-  compoundVariants: [
-    // Fill
-    {
-      variant: 'fill',
-      color: 'primary',
-      class: 'yds-button-fill-primary',
-    },
-    // Outlined
-    {
-      variant: 'outlined',
-      color: 'primary',
-      class: 'yds-button-outlined-primary',
-    },
-  ],
-  defaultVariants: {
-    size: 'md',
-    variant: 'fill',
-    color: 'primary',
-  },
-})
+import { buttonVariants } from './Button.gen'
 
-// 타입 export
-export type ButtonSize = VariantProps<typeof buttonVariants>['size']
-export type ButtonVariant = VariantProps<typeof buttonVariants>['variant']
-export type ButtonColor = VariantProps<typeof buttonVariants>['color']
-export type ButtonDisabled = VariantProps<typeof buttonVariants>['disabled']
+// 크기·변형·클래스는 specs/button.yaml 에서 생성된다 (Button.gen.ts).
+export type { ButtonColor, ButtonDisabled, ButtonSize, ButtonVariant } from './Button.gen'
 
 type ButtonProps = {
   ref?: React.Ref<HTMLButtonElement>

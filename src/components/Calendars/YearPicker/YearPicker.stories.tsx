@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Meta, StoryObj } from '@storybook/react'
-import { YearPicker, type YearPickerSize } from './YearPicker'
+import { YearPicker } from './YearPicker'
+import { yearPickerArgTypes } from './YearPicker.gen'
 
 const meta: Meta<typeof YearPicker> = {
   title: 'Components/Calendar/YearPicker',
@@ -30,11 +31,7 @@ YD-UI 디자인 시스템의 연도 선택 달력 컴포넌트입니다.
   },
   tags: ['autodocs'],
   argTypes: {
-    size: {
-      options: ['sm', 'md', 'lg', 'full'] as YearPickerSize[],
-      control: { type: 'select' },
-      description: '트리거 너비 사이즈',
-    },
+    ...yearPickerArgTypes,
     value: {
       control: false,
       description: '현재 선택된 값 (YYYY 형식, 제어 컴포넌트)',

@@ -79,13 +79,15 @@ Tailwind 등 추가 클래스를 `className`으로 넘길 수 있습니다. widt
 <Card className="min-h-[200px] flex items-center justify-center">내부 컨텐츠 가운데 정렬</Card>
 ```
 
+<!-- @generated:card — specs/card.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Props
 
-| Prop       | Type                        | Default      | Description                            |
-|------------|-----------------------------|--------------|----------------------------------------|
-| `variant`  | `'outlined' \| 'filled'`    | `'outlined'` | outlined: 테두리 / filled: 배경색 구분 |
-| `className`| `string`                    | `''`         | 추가 CSS 클래스                        |
-| `children` | `React.ReactNode`           | -            | 카드 내용                              |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `'outlined' \| 'filled'` | `'outlined'` | outlined: 테두리로 영역을 구분 (기본)<br>filled: 배경색으로 영역을 구분 (대시보드 타일, 패널 등) |
+| `className` | `string` | `''` | 추가 CSS 클래스 |
+| `children` | `React.ReactNode` | - | 카드 내용 |
+<!-- @end:card -->
 
 Card는 표준 HTML div 요소의 모든 속성을 지원합니다.
 

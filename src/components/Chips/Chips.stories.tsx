@@ -1,6 +1,7 @@
 import { Meta, StoryObj } from '@storybook/react'
 import { Chips, type ChipsVariant, type ChipsColor } from './Chips'
 import { copyCodeToClipboard } from '../../storybook/utils'
+import { chipsArgTypes } from './Chips.gen'
 
 const copyCode = (variant?: ChipsVariant, color?: ChipsColor) => {
   const variantProp = variant ? ` variant="${variant}"` : ''
@@ -41,16 +42,7 @@ YD-UI 디자인 시스템의 칩 컴포넌트입니다.
   },
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      options: ['fill', 'outlined'] as ChipsVariant[],
-      control: { type: 'select' },
-      description: '칩 스타일 variant',
-    },
-    color: {
-      options: ['primary'] as ChipsColor[],
-      control: { type: 'select' },
-      description: '칩 색상',
-    },
+    ...chipsArgTypes,
     children: {
       control: 'text',
       description: '칩 내용',
@@ -125,9 +117,7 @@ export const Examples = {
       <div className="bg-background-primary min-h-screen p-8">
         <div className="mx-auto max-w-6xl">
           <h1 className="text-yds-h1 mb-2 text-white">Chips Examples</h1>
-          <p className="text-yds-b2 mb-8 text-gray-300">
-            각 칩을 클릭하면 사용 코드가 클립보드에 복사됩니다.
-          </p>
+          <p className="text-yds-b2 mb-8 text-gray-300">각 칩을 클릭하면 사용 코드가 클립보드에 복사됩니다.</p>
 
           <div className="bg-background-secondary mb-8 rounded-lg p-8">
             <h2 className="text-yds-s1 mb-4 text-white">Variants (스타일 변형)</h2>
@@ -138,7 +128,7 @@ export const Examples = {
               <div>
                 <div className="mb-2 text-sm text-yellow-300">Fill Primary</div>
                 <div className="flex flex-wrap gap-4">
-                  {['태그1', '태그2', '카테고리'].map((text) => (
+                  {['태그1', '태그2', '카테고리'].map(text => (
                     <div
                       key={text}
                       className="hover:bg-background-tertiary cursor-pointer rounded-lg p-2 transition-colors"
@@ -163,7 +153,7 @@ export const Examples = {
               <div>
                 <div className="mb-2 text-sm text-yellow-300">Outlined Primary</div>
                 <div className="flex flex-wrap gap-4">
-                  {['태그1', '태그2', '카테고리'].map((text) => (
+                  {['태그1', '태그2', '카테고리'].map(text => (
                     <div
                       key={text}
                       className="hover:bg-background-tertiary cursor-pointer rounded-lg p-2 transition-colors"
@@ -190,48 +180,40 @@ export const Examples = {
 
           <div className="bg-background-secondary mb-8 rounded-lg p-8">
             <h2 className="text-yds-s1 mb-4 text-white">텍스트 예시</h2>
-            <p className="text-yds-c1m mb-6 text-gray-300">
-              다양한 텍스트 길이의 칩 예시입니다.
-            </p>
+            <p className="text-yds-c1m mb-6 text-gray-300">다양한 텍스트 길이의 칩 예시입니다.</p>
             <div className="flex flex-wrap gap-4">
-              {[
-                '짧은 텍스트',
-                '조금 더 긴 텍스트',
-                '매우 긴 텍스트가 들어가는 칩 예시입니다',
-                '태그',
-                '카테고리',
-              ].map((text) => (
-                <div
-                  key={text}
-                  className="hover:bg-background-tertiary cursor-pointer rounded-lg p-2 transition-colors"
-                  onClick={() => {
-                    const code = `import { Chips } from '@youngduck/yd-ui';\n\nfunction Example() {\n  return (\n    <Chips variant="fill" color="primary">\n      <span className="text-black">${text}</span>\n    </Chips>\n  );\n}`
-                    copyCodeToClipboard(code)
-                  }}
-                  onKeyDown={e => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
+              {['짧은 텍스트', '조금 더 긴 텍스트', '매우 긴 텍스트가 들어가는 칩 예시입니다', '태그', '카테고리'].map(
+                text => (
+                  <div
+                    key={text}
+                    className="hover:bg-background-tertiary cursor-pointer rounded-lg p-2 transition-colors"
+                    onClick={() => {
                       const code = `import { Chips } from '@youngduck/yd-ui';\n\nfunction Example() {\n  return (\n    <Chips variant="fill" color="primary">\n      <span className="text-black">${text}</span>\n    </Chips>\n  );\n}`
                       copyCodeToClipboard(code)
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`${text} 칩 - 클릭 시 코드 복사`}
-                >
-                  <Chips variant="fill" color="primary">
-                    <span className="text-black">{text}</span>
-                  </Chips>
-                </div>
-              ))}
+                    }}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        const code = `import { Chips } from '@youngduck/yd-ui';\n\nfunction Example() {\n  return (\n    <Chips variant="fill" color="primary">\n      <span className="text-black">${text}</span>\n    </Chips>\n  );\n}`
+                        copyCodeToClipboard(code)
+                      }
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${text} 칩 - 클릭 시 코드 복사`}
+                  >
+                    <Chips variant="fill" color="primary">
+                      <span className="text-black">{text}</span>
+                    </Chips>
+                  </div>
+                ),
+              )}
             </div>
           </div>
 
           <div className="bg-background-secondary mb-8 rounded-lg p-8">
             <h2 className="text-yds-s1 mb-4 text-white">여러 칩 조합</h2>
-            <p className="text-yds-c1m mb-6 text-gray-300">
-              여러 칩을 함께 사용하는 예시입니다.
-            </p>
+            <p className="text-yds-c1m mb-6 text-gray-300">여러 칩을 함께 사용하는 예시입니다.</p>
             <div className="space-y-6">
               <div>
                 <div className="mb-2 text-sm text-yellow-300">Fill Primary 조합</div>

@@ -8,24 +8,11 @@
 
 import React from 'react'
 import { clsx } from 'clsx'
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
+import { numberInputVariants } from './NumberInput.gen'
 
-const numberInputVariants = cva('yds-number-input', {
-  variants: {
-    size: {
-      sm: 'yds-number-input-sm',
-      md: 'yds-number-input-md',
-      lg: 'yds-number-input-lg',
-      full: 'yds-number-input-full',
-    },
-  },
-  defaultVariants: {
-    size: 'md',
-  },
-})
-
-// 타입 export
-export type NumberInputSize = VariantProps<typeof numberInputVariants>['size']
+// 변형·클래스는 specs/number-input.yaml 에서 생성된다 (NumberInput.gen.ts).
+export type { NumberInputSize } from './NumberInput.gen'
 
 type NumberInputProps = {
   /** 현재 값 (콤마 없는 숫자 문자열, 미입력 시 빈 문자열) */

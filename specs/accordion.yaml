@@ -1,0 +1,66 @@
+# Accordion 단일 소스. 변형·토큰·Props 표는 여기서만 고친다. 동작(상태·이벤트·키보드)은 Accordion.tsx 에서 고친다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/components/Accordion/Accordion.gen.ts  cva · 타입 · Storybook argTypes
+#   src/styles/token.semantic.css              @generated:accordion 영역의 토큰
+#   ui-docs-site/components/accordion.md       @generated 영역(Props 표)
+name: Accordion
+description: 제목을 눌러 본문을 펼치고 접는 목록. 테두리(outlined)나 배경(filled)으로 영역을 구분한다.
+source: src/components/Accordion/Accordion.tsx
+className: yds-accordion
+variants:
+  variant:
+    description: 영역 구분 방식
+    control: radio
+    default: outlined
+    options:
+      outlined: { class: yds-accordion-outlined, description: 테두리로 영역을 구분 (기본) }
+      filled: { class: yds-accordion-filled, description: 배경색으로 영역을 구분 }
+tokens:
+  - group: Accordion Spacing Tokens
+    vars:
+      --accordion-border-radius: var(--yds-border-radius)
+      --accordion-trigger-height:
+        value: 48px
+        note: 헤더 높이. Button/Input/Calendar 트리거와 같은 표준 컨트롤 높이(48px)를 따른다
+      --accordion-trigger-padding-x: 16px
+      --accordion-trigger-padding-y:
+        value: 8px
+        note: 헤더 상하 패딩. 한 줄 라벨은 min-height 48px 안에 묻히고, 여러 줄 라벨에서만 실제로 쓰인다
+      --accordion-trigger-gap: 12px
+      --accordion-panel-padding-x: 16px
+      --accordion-panel-padding-y: 12px
+      --accordion-icon-size: 20px
+      --accordion-transition-duration: 0.25s
+  - group: Accordion Typography Tokens
+    vars:
+      --accordion-trigger-typography-font-size: var(--font-size-yds-b2)
+      --accordion-trigger-typography-line-height: var(--line-height-yds-b2)
+      --accordion-trigger-typography-font-weight: var(--font-weight-yds-b2)
+      --accordion-trigger-typography-font-family: var(--font-yds-wanted)
+      --accordion-panel-typography-font-size: var(--font-size-yds-c1r)
+      --accordion-panel-typography-line-height: var(--line-height-yds-c1r)
+      --accordion-panel-typography-font-weight: var(--font-weight-yds-c1r)
+      --accordion-panel-typography-font-family: var(--font-yds-wanted)
+  - group: Accordion Color Tokens
+    note: |-
+      variant 체계는 Card 와 동일하다. outlined 는 테두리로, filled 는 배경으로 영역을 구분하며
+      두 토큰 값도 Card(--color-card-outlined-border / --color-card-filled-bg)와 같은 값을 쓴다.
+      펼쳐진 헤더는 Tabs 와 같이 연노랑(primary-200)으로 강조한다.
+    vars:
+      --color-accordion-outlined-border: var(--color-secondary-50)
+      --color-accordion-filled-bg: var(--color-background-secondary)
+      --color-accordion-divider: var(--color-border-divider)
+      --color-accordion-trigger-text: var(--color-white)
+      --color-accordion-trigger-text-hover: var(--color-primary-50)
+      --color-accordion-trigger-text-expanded: var(--color-primary-200)
+      --color-accordion-icon: var(--color-primary-100)
+      --color-accordion-panel-text: var(--color-primary-100)
+      --color-accordion-focus-ring: var(--color-white)
+props:
+  - { name: items, type: "AccordionItem[]", default: "-", description: 아코디언 항목 목록 (필수) }
+  - { name: defaultValue, type: "string[]", default: "[]", description: 처음부터 펼쳐둘 값 목록 (비제어 모드) }
+  - { name: value, type: "string[]", default: "-", description: 현재 펼쳐진 값 목록. 주면 제어 모드가 된다 }
+  - { name: onValueChange, type: "(value: string[]) => void", default: "-", description: 값 변경 시 호출되는 콜백 (두 모드 모두 호출) }
+  - { name: type, type: "'single' | 'multiple'", default: "'single'", description: 동시에 펼칠 수 있는 항목 수 }
+  - { name: headingLevel, type: 2 | 3 | 4 | 5 | 6, default: "3", description: 헤더에 사용할 제목 레벨 }
+  - { name: lazy, type: boolean, default: "false", description: 펼치기 전까지 본문을 렌더하지 않음 }
