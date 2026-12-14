@@ -89,16 +89,18 @@ confirmDialog({
 
 ## API
 
+<!-- @generated:confirm-dialog — specs/confirm-dialog.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ### confirmDialog 옵션
 
 | 옵션 | 타입 | 기본값 | 설명 |
-|------|------|--------|------|
+|------|------|------|------|
 | `title` | `string` | - | 다이얼로그 제목 (필수) |
 | `description` | `ReactNode` | - | 부가 설명 |
 | `confirmText` | `string` | `'확인'` | 확인 버튼 텍스트 |
 | `cancelText` | `string` | `'취소'` | 취소 버튼 텍스트 |
 | `onConfirm` | `() => void \| Promise<void>` | - | 확인 시 콜백 (필수) |
 | `onCancel` | `() => void` | - | 취소 시 콜백 |
+<!-- @end:confirm-dialog -->
 
 ## 사전 조건
 

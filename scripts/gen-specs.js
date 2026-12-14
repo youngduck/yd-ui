@@ -7,9 +7,11 @@
  *
  * 스펙 하나가 만드는 것 (키가 있을 때만):
  *   variants          → <Name>.gen.ts      cva · 타입 · Storybook argTypes
+ *                       모양 prop 이 없는 컴포넌트(CheckBox·Table 등)는 variants 를 빼고 토큰·Props 표만 둔다
  *   base              → token.components.<name>.css 전체
  *   tokens            → token.semantic.css 의 @generated:<tokenRegion> 영역
  *   docs(기본 켜짐)   → ui-docs-site/components/<docs>.md 의 @generated:<docs> 영역
+ *   tables            → 같은 문서 안 다른 위치의 Props 표 (Table 의 Th·Col 처럼 사이에 설명이 끼는 경우)
  *
  * 다른 파일 안에 끼워 넣는 결과는 @generated:<이름> ~ @end:<이름> 표시 사이만 바꾼다.
  * 표시가 없으면 어디에 넣을지 모르므로 멈춘다 — 처음 한 번은 사람이 표시를 넣는다.
@@ -164,9 +166,26 @@ function genTokenRegion(spec) {
     .join('\n\n')
 }
 
+const propRow = p => {
+  const def = p.required ? '**필수**' : p.default == null || p.default === '-' ? '-' : `\`${p.default}\``
+  return `| \`${p.name}\` | \`${String(p.type).replaceAll('|', '\\|')}\` | ${def} | ${cell(p.description)} |`
+}
+
+// 훅 옵션 표(Toast·ConfirmDialog)는 '옵션 | 타입' 머리글과 ### 제목을 쓰므로 둘 다 스펙에서 바꿀 수 있게 한다
+function propsTable(heading, columns, rows) {
+  const cols = columns ?? ['Prop', 'Type', 'Default', 'Description']
+  return [
+    heading.startsWith('#') ? heading : `## ${heading}`,
+    '',
+    `| ${cols.join(' | ')} |`,
+    `|${cols.map(c => '-'.repeat(Math.max(c.length, 4) + 2)).join('|')}|`,
+    ...rows,
+  ].join('\n')
+}
+
 function genDocsRegion(spec) {
   const g = spec.guidelines ?? {}
-  const rows = Object.entries(spec.variants)
+  const rows = Object.entries(spec.variants ?? {})
     .map(([k, v]) => {
       const type = Object.keys(v.options)
         .map(o => `'${o}'`)
@@ -186,21 +205,12 @@ function genDocsRegion(spec) {
         ([k, s]) => `| \`${k}\` | \`boolean\` | \`false\` | ${cell(s.description)} |`,
       ),
     )
-    .concat(
-      (spec.props ?? []).map(
-        p =>
-          `| \`${p.name}\` | \`${String(p.type).replaceAll('|', '\\|')}\` | ${p.default == null || p.default === '-' ? '-' : `\`${p.default}\``} | ${cell(p.description)} |`,
-      ),
-    )
+    .concat((spec.props ?? []).map(propRow))
   const section = (title, lines) => (lines?.length ? [`## ${title}`, '', ...lines.map(l => `- ${md(l)}`), ''] : [])
   return [
     ...section('사용 규칙', g.layout),
     ...section('접근성', g.a11y),
-    `## ${spec.propsHeading ?? 'Props'}`,
-    '',
-    '| Prop | Type | Default | Description |',
-    '|------|------|---------|-------------|',
-    ...rows,
+    propsTable(spec.propsHeading ?? 'Props', spec.propsColumns, rows),
   ].join('\n')
 }
 
@@ -225,9 +235,11 @@ const regionOf = (file, id, body, marks) =>
 
 async function generate(spec) {
   const k = kebab(spec.name)
-  const tsFile = path.join(ROOT, path.dirname(spec.source), `${spec.name}.gen.ts`)
-  const ts = genVariantsTs(spec)
-  outputs.set(tsFile, await prettier.format(ts, { ...(await prettier.resolveConfig(tsFile)), filepath: tsFile }))
+  if (spec.variants) {
+    const tsFile = path.join(ROOT, path.dirname(spec.source), `${spec.name}.gen.ts`)
+    const ts = genVariantsTs(spec)
+    outputs.set(tsFile, await prettier.format(ts, { ...(await prettier.resolveConfig(tsFile)), filepath: tsFile }))
+  }
   if (spec.base)
     outputs.set(path.join(ROOT, `src/styles/token.components/token.components.${k}.css`), genComponentCss(spec))
   if (spec.tokens)
@@ -237,10 +249,11 @@ async function generate(spec) {
     })
   if (spec.docs !== false) {
     const id = spec.docs ?? k
-    regionOf(path.join(ROOT, `ui-docs-site/components/${id}.md`), id, genDocsRegion(spec), {
-      open: '<!--',
-      close: ' -->',
-    })
+    const docFile = path.join(ROOT, `ui-docs-site/components/${id}.md`)
+    const marks = { open: '<!--', close: ' -->' }
+    regionOf(docFile, id, genDocsRegion(spec), marks)
+    for (const t of spec.tables ?? [])
+      regionOf(docFile, t.region, propsTable(t.heading, t.columns ?? spec.propsColumns, t.props.map(propRow)), marks)
   }
 }
 

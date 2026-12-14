@@ -35,6 +35,7 @@
   --color-income: var(--color-green-400);
   --color-expense: var(--color-red-400);
 
+  /* @generated:table — specs/table.yaml 의 tokens. 직접 고치지 말 것 */
   /* Table Tokens */
   --color-table-wrapper-bg: var(--color-secondary-300);
   --color-table-header-bg: var(--color-secondary-200);
@@ -44,12 +45,13 @@
   --color-table-border-header: var(--color-border-divider);
   --color-table-text: var(--color-white);
   --color-table-text-header: var(--color-primary-100);
-  
+
   /* Table Spacing Tokens */
   --table-cell-padding-x: 16px;
   --table-cell-padding-y: 10px;
   --table-cell-height: 40px;
   --table-header-height: 40px;
+  /* @end:table */
 
   /* @generated:button — specs/button.yaml 의 tokens. 직접 고치지 말 것 */
   --color-button-fill-primary-bg: var(--color-background2-primary-deep);
@@ -86,17 +88,19 @@
   /* @end:modal */
 
 
+  /* @generated:checkbox — specs/checkbox.yaml 의 tokens. 직접 고치지 말 것 */
   /* Checkbox Tokens */
   --color-checkbox-text: var(--color-white);
   --color-checkbox-indicator-border: var(--color-border-primary-light);
   --color-checkbox-indicator-text: var(--color-font-primary-light);
   --color-checkbox-indicator-checked-bg: var(--color-background2-primary-light);
-  
+
   /* Checkbox Spacing Tokens */
   --checkbox-wrapper-gap: 6px;
   --checkbox-indicator-size: 20px;
   --checkbox-indicator-inner-size: 12px;
   --checkbox-indicator-border-radius: 2px;
+  /* @end:checkbox */
 
   /* @generated:input — specs/input.yaml 의 tokens. 직접 고치지 말 것 */
   /* Input Tokens */
@@ -163,6 +167,7 @@
   --color-chips-outlined-primary-text: var(--color-font-primary-deep);
   /* @end:chips */
 
+  /* @generated:toast — specs/toast.yaml 의 tokens. 직접 고치지 말 것 */
   /* Toast Tokens */
   --toast-min-width: 280px;
   --toast-max-width: 420px;
@@ -178,12 +183,15 @@
   --color-toast-bg: var(--color-background-tertiary);
   --color-toast-text: var(--color-white);
   --color-toast-border: var(--color-secondary-50);
+  /* @end:toast */
 
+  /* @generated:confirm-dialog — specs/confirm-dialog.yaml 의 tokens. 직접 고치지 말 것 */
   /* ConfirmDialog Tokens */
   --confirm-dialog-width: 360px;
   --confirm-dialog-max-width: 90vw;
   --confirm-dialog-padding: 24px;
   --confirm-dialog-gap: 12px;
+  /* @end:confirm-dialog */
 
   /* @generated:tabs — specs/tabs.yaml 의 tokens. 직접 고치지 말 것 */
   /* Tabs Spacing Tokens */
@@ -323,6 +331,7 @@
   --inline-gap-lg: var(--spacing-4);
   /* @end:inline */
 
+  /* @generated:field — specs/field.yaml 의 tokens. 직접 고치지 말 것 */
   /* Field Spacing Tokens */
   --field-gap: var(--spacing-2);
   --field-label-typography-font-size: var(--font-size-yds-c1m);
@@ -338,6 +347,7 @@
   --color-field-description-text: var(--color-secondary-50);
   --color-field-error-text: var(--color-error);
   --color-field-required-mark: var(--color-error);
+  /* @end:field */
 
   /* Z-index Tokens */
   --z-index-select-box-dropdown: 1000;

@@ -120,6 +120,7 @@ function App() {
 }
 ```
 
+<!-- @generated:checkbox — specs/checkbox.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Props
 
 | Prop | Type | Default | Description |
@@ -132,6 +133,7 @@ function App() {
 | `id` | `string` | - | 체크박스 ID (자동 생성) |
 | `name` | `string` | - | 폼 필드 이름 |
 | `className` | `string` | `''` | 추가 CSS 클래스 |
+<!-- @end:checkbox -->
 
 CheckBox는 표준 HTML input 요소의 대부분의 속성을 지원합니다 (type, checked, onChange, onCheckedChange, indeterminate 제외).
 
