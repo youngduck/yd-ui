@@ -1,3 +1,4 @@
+/* 자동 생성: specs/button.yaml → scripts/gen-specs.js. 직접 고치지 말 것. */
 @layer components {
   .yds-button {
     display: flex;
@@ -21,5 +22,5 @@
     background-color: var(--color-button-outlined-primary-bg);
     border: var(--yds-border-width) solid var(--color-button-outlined-primary-border);
     color: var(--color-button-outlined-primary-text);
-  }   
+  }
 }

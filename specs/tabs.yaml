@@ -1,0 +1,76 @@
+# Tabs 단일 소스. 변형·토큰·Props 표는 여기서만 고친다. 동작(상태·이벤트·키보드)은 Tabs.tsx 에서 고친다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/components/Tabs/Tabs.gen.ts  cva · 타입 · Storybook argTypes
+#   src/styles/token.semantic.css    @generated:tabs 영역의 토큰
+#   ui-docs-site/components/tabs.md  @generated 영역(Props 표)
+name: Tabs
+description: 같은 자리의 내용을 바꿔 보여주는 탭. 테두리 안에서 고르는 segmented 와 하단 표시선 underline.
+source: src/components/Tabs/Tabs.tsx
+className: yds-tabs
+variants:
+  variant:
+    description: 탭 모양
+    default: segmented
+    options:
+      segmented: { class: "", description: 테두리 컨테이너 안에서 선택 — Segmented Control 모양 (기본) }
+      underline: { class: yds-tabs-underline, description: 하단 구분선 위의 표시선으로 선택 }
+  size:
+    description: 탭 크기 (높이는 48px 고정, 글자 크기만 바뀜)
+    default: md
+    options:
+      sm: yds-tabs-sm
+      md: yds-tabs-md
+      lg: yds-tabs-lg
+tokens:
+  - group: Tabs Spacing Tokens
+    vars:
+      --tabs-padding: 4px
+      --tabs-gap: 2px
+      --tabs-border-radius: var(--yds-border-radius)
+      --tabs-item-border-radius: var(--yds-border-radius)
+      --tabs-item-padding-x: 16px
+      --tabs-item-height-sm:
+        value: 36px
+        note: |-
+          총 렌더 높이 = 아이템 높이 + 패딩(4px×2) + 보더(2px×2) = 48px 고정.
+          Button/Input/Calendar 트리거와 동일한 표준 컨트롤 높이 — size는 폰트 크기만 변경
+      --tabs-item-height-md: 36px
+      --tabs-item-height-lg: 36px
+      --tabs-item-height: var(--tabs-item-height-md)
+      --tabs-typography-font-size: var(--font-size-yds-c1m)
+      --tabs-typography-line-height: var(--line-height-yds-c1m)
+      --tabs-typography-font-weight: var(--font-weight-yds-c1m)
+      --tabs-typography-font-family: var(--font-yds-wanted)
+      --tabs-underline-gap:
+        value: 24px
+        note: "Underline variant: 표시선을 담는 탭이라 표준 컨트롤 높이(48px)를 아이템 자체가 갖는다"
+      --tabs-underline-item-height: 48px
+      --tabs-underline-item-padding-x: 4px
+      --tabs-underline-indicator-height: 2px
+  - group: Tabs Color Tokens (구분선 색 테두리, 선택은 노란 글자로 강조)
+    note: |-
+      Calendar 트리거·SelectBox와 동일한 패턴: 투명(검은) 배경 + 옐로우 보더.
+      미선택 탭은 흰색, 선택된 탭은 연노랑(primary-200) 강조.
+      primary-400 은 어두운 배경에서 너무 진해 보여 한 단계 밝힌다. hover 는 선택색과 겹치지 않게 primary-50
+    vars:
+      --color-tabs-bg: transparent
+      --color-tabs-border: var(--color-border-primary-light)
+      --color-tabs-item-text: var(--color-white)
+      --color-tabs-item-text-hover: var(--color-primary-50)
+      --color-tabs-item-selected-text: var(--color-primary-200)
+      --color-tabs-underline-border:
+        value: var(--color-border-divider)
+        note: |-
+          Underline variant: 선택은 default 와 같은 연노랑. 미선택은 primary-100 —
+          secondary-50 은 배경(secondary-300) 대비 약 2:1 이라 WCAG 4.5:1 을 못 넘는다
+      --color-tabs-underline-item-text: var(--color-primary-100)
+      --color-tabs-underline-item-text-hover: var(--color-primary-50)
+      --color-tabs-underline-item-selected-text: var(--color-primary-200)
+      --color-tabs-underline-indicator: var(--color-primary-200)
+      --color-tabs-focus-ring: var(--color-white)
+props:
+  - { name: options, type: "TabOption[]", default: "-", description: 탭 항목 목록 (필수) }
+  - { name: defaultValue, type: string, default: "-", description: 처음 선택해둘 값 (비제어 모드) }
+  - { name: value, type: string, default: "-", description: 현재 선택된 값. 주면 제어 모드 }
+  - { name: onValueChange, type: "(value: string) => void", default: "-", description: 값 변경 시 호출 (두 모드 모두) }
+  - { name: aria-label, type: string, default: "'탭'", description: radiogroup 라벨 }

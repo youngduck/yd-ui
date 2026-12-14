@@ -1,7 +1,4 @@
-/**
- * Chips 컴포넌트 스타일.
- * fill과 outlined variant를 지원하며, primary 색상을 사용합니다.
- */
+/* 자동 생성: specs/chips.yaml → scripts/gen-specs.js. 직접 고치지 말 것. */
 @layer components {
   .yds-chips {
     display: inline-flex;

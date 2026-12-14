@@ -1,30 +1,10 @@
 import { clsx } from 'clsx'
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
+import { tabsVariants } from './Tabs.gen'
 import { useRef, useState } from 'react'
 
-const tabsVariants = cva('yds-tabs', {
-  variants: {
-    variant: {
-      /** 테두리 컨테이너 안에서 선택 — Segmented Control 모양 (기본) */
-      segmented: '',
-      /** 하단 구분선 위의 표시선으로 선택 */
-      underline: 'yds-tabs-underline',
-    },
-    size: {
-      sm: 'yds-tabs-sm',
-      md: 'yds-tabs-md',
-      lg: 'yds-tabs-lg',
-    },
-  },
-  defaultVariants: {
-    variant: 'segmented',
-    size: 'md',
-  },
-})
-
-// 타입 export
-export type TabsSize = VariantProps<typeof tabsVariants>['size']
-export type TabsVariant = VariantProps<typeof tabsVariants>['variant']
+// 변형·클래스는 specs/tabs.yaml 에서 생성된다 (Tabs.gen.ts).
+export type { TabsSize, TabsVariant } from './Tabs.gen'
 
 export type TabOption = {
   /** 화면에 노출되는 라벨 */

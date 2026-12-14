@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Meta, StoryObj } from '@storybook/react'
-import { NumberInput, type NumberInputSize } from './NumberInput'
+import { NumberInput } from './NumberInput'
+import { numberInputArgTypes } from './NumberInput.gen'
 
 const meta: Meta<typeof NumberInput> = {
   title: 'Components/Input/NumberInput',
@@ -32,11 +33,7 @@ YD-UI 디자인 시스템의 숫자 전용 입력 필드 컴포넌트입니다.
   },
   tags: ['autodocs'],
   argTypes: {
-    size: {
-      options: ['sm', 'md', 'lg', 'full'] as NumberInputSize[],
-      control: { type: 'select' },
-      description: '입력 필드 너비 사이즈',
-    },
+    ...numberInputArgTypes,
     value: {
       control: false,
       description: '현재 값 (콤마 없는 숫자 문자열, 제어 컴포넌트)',
@@ -86,13 +83,7 @@ export const Default: Story = {
     const [value, setValue] = useState('')
 
     return (
-      <NumberInput
-        size={args.size}
-        value={value}
-        onValueChange={setValue}
-        placeholder="0"
-        aria-label="숫자 입력"
-      />
+      <NumberInput size={args.size} value={value} onValueChange={setValue} placeholder="0" aria-label="숫자 입력" />
     )
   },
   args: {
@@ -181,7 +172,14 @@ function BudgetExampleContent() {
     <div className="bg-background-secondary flex w-[360px] flex-col gap-4 rounded-lg p-6">
       <div className="flex items-center justify-between gap-3">
         <span className="text-yds-b2 text-white">식비</span>
-        <NumberInput size="sm" value={food} onValueChange={setFood} suffix="원" placeholder="0" aria-label="식비 예산" />
+        <NumberInput
+          size="sm"
+          value={food}
+          onValueChange={setFood}
+          suffix="원"
+          placeholder="0"
+          aria-label="식비 예산"
+        />
       </div>
       <div className="flex items-center justify-between gap-3">
         <span className="text-yds-b2 text-white">교통비</span>

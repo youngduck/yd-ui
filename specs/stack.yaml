@@ -1,0 +1,31 @@
+# Stack 단일 소스. 변형·토큰·Props 표는 여기서만 고친다. 동작(상태·이벤트·키보드)은 Stack.tsx 에서 고친다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/components/Layouts/Stack/Stack.gen.ts  cva · 타입 · Storybook argTypes
+#   src/styles/token.semantic.css              @generated:stack 영역의 토큰
+#   ui-docs-site/components/stack.md           @generated 영역(Props 표)
+name: Stack
+description: 자식을 세로로 쌓는 레이아웃.
+source: src/components/Layouts/Stack/Stack.tsx
+className: yds-stack
+variants:
+  gap:
+    description: 자식 사이 수직 간격
+    default: md
+    options:
+      sm: { class: yds-stack-gap-sm, description: 8px }
+      md: { class: yds-stack-gap-md, description: 16px }
+      lg: { class: yds-stack-gap-lg, description: 24px }
+  align:
+    description: 교차축(가로) 정렬
+    default: stretch
+    options:
+      start: yds-stack-align-start
+      center: yds-stack-align-center
+      end: yds-stack-align-end
+      stretch: yds-stack-align-stretch
+tokens:
+  - group: Stack Spacing Tokens
+    vars:
+      --stack-gap-sm: var(--spacing-2)
+      --stack-gap-md: var(--spacing-4)
+      --stack-gap-lg: var(--spacing-6)

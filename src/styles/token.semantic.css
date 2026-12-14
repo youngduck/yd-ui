@@ -51,23 +51,25 @@
   --table-cell-height: 40px;
   --table-header-height: 40px;
 
-  /* Button Tokens */
+  /* @generated:button — specs/button.yaml 의 tokens. 직접 고치지 말 것 */
   --color-button-fill-primary-bg: var(--color-background2-primary-deep);
   --color-button-fill-primary-text: var(--color-black);
   --color-button-outlined-primary-bg: transparent;
   --color-button-outlined-primary-border: var(--color-border-primary-deep);
   --color-button-outlined-primary-text: var(--color-font-primary-deep);
-  
-  /* Button Spacing Tokens */
   --button-height: 48px;
   --button-border-radius: var(--yds-border-radius);
+  /* @end:button */
 
+  /* @generated:card — specs/card.yaml 의 tokens. 직접 고치지 말 것 */
   /* Card Tokens */
   --card-padding: var(--yds-content-padding);
   --card-border-radius: var(--yds-border-radius);
   --color-card-outlined-border: var(--color-secondary-50);
   --color-card-filled-bg: var(--color-background-secondary);
+  /* @end:card */
 
+  /* @generated:modal — specs/modal.yaml 의 tokens. 직접 고치지 말 것 */
   /* Modal Spacing Tokens */
   --modal-size-sm-width: 320px;
   --modal-size-sm-height: 400px;
@@ -81,6 +83,7 @@
   --modal-size-xl-width: 800px;
   --modal-size-xl-height: 900px;
   --modal-size-xl-max-height: 900px;
+  /* @end:modal */
 
 
   /* Checkbox Tokens */
@@ -95,6 +98,7 @@
   --checkbox-indicator-inner-size: 12px;
   --checkbox-indicator-border-radius: 2px;
 
+  /* @generated:input — specs/input.yaml 의 tokens. 직접 고치지 말 것 */
   /* Input Tokens */
   --color-input-text: var(--color-white);
   --color-input-white: var(--color-white);
@@ -114,7 +118,9 @@
   --input-typography-line-height: var(--line-height-yds-b2);
   --input-typography-font-weight: var(--font-weight-yds-b2);
   --input-typography-font-family: var(--font-yds-wanted);
+  /* @end:input */
 
+  /* @generated:number-input — specs/number-input.yaml 의 tokens. 직접 고치지 말 것 */
   /* NumberInput Spacing Tokens */
   --number-input-height: 48px;
   --number-input-size-sm-width: 200px;
@@ -138,7 +144,9 @@
   --color-number-input-placeholder: var(--color-secondary-50);
   --color-number-input-affix-text: var(--color-font-primary-light);
   --color-number-input-focus-ring: var(--color-white);
+  /* @end:number-input */
 
+  /* @generated:chips — specs/chips.yaml 의 tokens. 직접 고치지 말 것 */
   /* Chips Tokens */
   --chips-height: 28px;
   --chips-padding-x: 8px;
@@ -146,13 +154,14 @@
   --chips-typography-line-height: var(--line-height-yds-c1m);
   --chips-typography-font-weight: var(--font-weight-yds-c1m);
   --chips-typography-font-family: var(--font-yds-wanted);
-  
+
   /* Chips Color Tokens */
   --color-chips-fill-primary-bg: var(--color-background2-primary-deep);
   --color-chips-fill-primary-text: var(--color-black);
   --color-chips-outlined-primary-bg: transparent;
   --color-chips-outlined-primary-border: var(--color-border-primary-deep);
   --color-chips-outlined-primary-text: var(--color-font-primary-deep);
+  /* @end:chips */
 
   /* Toast Tokens */
   --toast-min-width: 280px;
@@ -176,6 +185,7 @@
   --confirm-dialog-padding: 24px;
   --confirm-dialog-gap: 12px;
 
+  /* @generated:tabs — specs/tabs.yaml 의 tokens. 직접 고치지 말 것 */
   /* Tabs Spacing Tokens */
   --tabs-padding: 4px;
   --tabs-gap: 2px;
@@ -198,6 +208,26 @@
   --tabs-underline-item-padding-x: 4px;
   --tabs-underline-indicator-height: 2px;
 
+  /* Tabs Color Tokens (구분선 색 테두리, 선택은 노란 글자로 강조)
+     Calendar 트리거·SelectBox와 동일한 패턴: 투명(검은) 배경 + 옐로우 보더.
+     미선택 탭은 흰색, 선택된 탭은 연노랑(primary-200) 강조.
+     primary-400 은 어두운 배경에서 너무 진해 보여 한 단계 밝힌다. hover 는 선택색과 겹치지 않게 primary-50 */
+  --color-tabs-bg: transparent;
+  --color-tabs-border: var(--color-border-primary-light);
+  --color-tabs-item-text: var(--color-white);
+  --color-tabs-item-text-hover: var(--color-primary-50);
+  --color-tabs-item-selected-text: var(--color-primary-200);
+  /* Underline variant: 선택은 default 와 같은 연노랑. 미선택은 primary-100 —
+     secondary-50 은 배경(secondary-300) 대비 약 2:1 이라 WCAG 4.5:1 을 못 넘는다 */
+  --color-tabs-underline-border: var(--color-border-divider);
+  --color-tabs-underline-item-text: var(--color-primary-100);
+  --color-tabs-underline-item-text-hover: var(--color-primary-50);
+  --color-tabs-underline-item-selected-text: var(--color-primary-200);
+  --color-tabs-underline-indicator: var(--color-primary-200);
+  --color-tabs-focus-ring: var(--color-white);
+  /* @end:tabs */
+
+  /* @generated:accordion — specs/accordion.yaml 의 tokens. 직접 고치지 말 것 */
   /* Accordion Spacing Tokens */
   --accordion-border-radius: var(--yds-border-radius);
   /* 헤더 높이. Button/Input/Calendar 트리거와 같은 표준 컨트롤 높이(48px)를 따른다 */
@@ -234,25 +264,9 @@
   --color-accordion-icon: var(--color-primary-100);
   --color-accordion-panel-text: var(--color-primary-100);
   --color-accordion-focus-ring: var(--color-white);
+  /* @end:accordion */
 
-  /* Tabs Color Tokens (구분선 색 테두리, 선택은 노란 글자로 강조) */
-  /* Calendar 트리거·SelectBox와 동일한 패턴: 투명(검은) 배경 + 옐로우 보더.
-     미선택 탭은 흰색, 선택된 탭은 연노랑(primary-200) 강조.
-     primary-400 은 어두운 배경에서 너무 진해 보여 한 단계 밝힌다. hover 는 선택색과 겹치지 않게 primary-50 */
-  --color-tabs-bg: transparent;
-  --color-tabs-border: var(--color-border-primary-light);
-  --color-tabs-item-text: var(--color-white);
-  --color-tabs-item-text-hover: var(--color-primary-50);
-  --color-tabs-item-selected-text: var(--color-primary-200);
-  /* Underline variant: 선택은 default 와 같은 연노랑. 미선택은 primary-100 —
-     secondary-50 은 배경(secondary-300) 대비 약 2:1 이라 WCAG 4.5:1 을 못 넘는다 */
-  --color-tabs-underline-border: var(--color-border-divider);
-  --color-tabs-underline-item-text: var(--color-primary-100);
-  --color-tabs-underline-item-text-hover: var(--color-primary-50);
-  --color-tabs-underline-item-selected-text: var(--color-primary-200);
-  --color-tabs-underline-indicator: var(--color-primary-200);
-  --color-tabs-focus-ring: var(--color-white);
-
+  /* @generated:calendar — specs/date-picker.yaml 의 tokens. 직접 고치지 말 것 */
   /* Calendar Spacing Tokens */
   --calendar-size-sm-width: 200px;
   --calendar-size-md-width: 300px;
@@ -293,14 +307,21 @@
   --color-calendar-cell-selected-text: var(--color-black);
   --color-calendar-cell-today-border: var(--color-primary-100);
   --color-calendar-focus-ring: var(--color-white);
+  /* @end:calendar */
 
-  /* Layout(Stack/Inline) Spacing Tokens */
+  /* @generated:stack — specs/stack.yaml 의 tokens. 직접 고치지 말 것 */
+  /* Stack Spacing Tokens */
   --stack-gap-sm: var(--spacing-2);
   --stack-gap-md: var(--spacing-4);
   --stack-gap-lg: var(--spacing-6);
+  /* @end:stack */
+
+  /* @generated:inline — specs/inline.yaml 의 tokens. 직접 고치지 말 것 */
+  /* Inline Spacing Tokens */
   --inline-gap-sm: var(--spacing-1);
   --inline-gap-md: var(--spacing-2);
   --inline-gap-lg: var(--spacing-4);
+  /* @end:inline */
 
   /* Field Spacing Tokens */
   --field-gap: var(--spacing-2);

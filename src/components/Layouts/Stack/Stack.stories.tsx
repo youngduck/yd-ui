@@ -1,5 +1,6 @@
 import { Meta, StoryObj } from '@storybook/react'
 import { Stack, type StackGap, type StackAlign } from './Stack'
+import { stackArgTypes } from './Stack.gen'
 
 const meta: Meta<typeof Stack> = {
   title: 'Components/Layout/Stack',
@@ -27,16 +28,7 @@ YD-UI 디자인 시스템의 수직 나열 레이아웃 컴포넌트입니다.
   },
   tags: ['autodocs'],
   argTypes: {
-    gap: {
-      options: ['sm', 'md', 'lg'] as StackGap[],
-      control: { type: 'select' },
-      description: '자식 사이 수직 간격 (8 / 16 / 24px)',
-    },
-    align: {
-      options: ['start', 'center', 'end', 'stretch'] as StackAlign[],
-      control: { type: 'select' },
-      description: '교차축(가로) 정렬',
-    },
+    ...stackArgTypes,
   },
 }
 

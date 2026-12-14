@@ -4,24 +4,11 @@
  * 프로세스 설명: outlined(테두리) / filled(배경) 두 가지 variant 로 대시보드 타일, 패널, 폼 컨테이너 등에 사용
  */
 
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
+import { cardVariants } from './Card.gen'
 
-const cardVariants = cva('yds-card', {
-  variants: {
-    variant: {
-      /** 테두리로 영역을 구분 (기본) */
-      outlined: 'yds-card-outlined',
-      /** 배경색으로 영역을 구분 (대시보드 타일, 패널 등) */
-      filled: 'yds-card-filled',
-    },
-  },
-  defaultVariants: {
-    variant: 'outlined',
-  },
-})
-
-// 타입 export
-export type CardVariant = VariantProps<typeof cardVariants>['variant']
+// 변형·클래스는 specs/card.yaml 에서 생성된다 (Card.gen.ts).
+export type { CardVariant } from './Card.gen'
 
 type CardProps = {
   children: React.ReactNode

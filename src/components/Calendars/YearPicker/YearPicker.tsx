@@ -1,25 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
+import { yearPickerVariants } from './YearPicker.gen'
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
 import { usePickerDropdown } from '../hooks/usePickerDropdown'
 import { clampYear, formatYearValue, getToday, moveGridFocus, parseYearValue } from '../utils/calendarDate'
 
-const yearPickerVariants = cva('yds-calendar', {
-  variants: {
-    size: {
-      sm: 'yds-calendar-sm',
-      md: 'yds-calendar-md',
-      lg: 'yds-calendar-lg',
-      full: 'yds-calendar-full',
-    },
-  },
-  defaultVariants: {
-    size: 'md',
-  },
-})
-
-// 타입 export
-export type YearPickerSize = VariantProps<typeof yearPickerVariants>['size']
+// 변형·클래스는 specs/year-picker.yaml 에서 생성된다 (YearPicker.gen.ts).
+export type { YearPickerSize } from './YearPicker.gen'
 
 const YEARS_PER_PAGE = 12
 const GRID_COLS = 3

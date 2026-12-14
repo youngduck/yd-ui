@@ -1,7 +1,8 @@
 import { Meta, StoryObj } from '@storybook/react'
-import { Card, type CardVariant } from './Card'
+import { Card } from './Card'
 import { Stack } from '../../Layouts/Stack/Stack'
 import { Inline } from '../../Layouts/Inline/Inline'
+import { cardArgTypes } from './Card.gen'
 
 const meta: Meta<typeof Card> = {
   title: 'Components/Card',
@@ -30,11 +31,7 @@ YD-UI 디자인 시스템의 카드 컴포넌트입니다.
   },
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      options: ['outlined', 'filled'] as CardVariant[],
-      control: { type: 'select' },
-      description: 'outlined: 테두리로 구분 / filled: 배경색으로 구분',
-    },
+    ...cardArgTypes,
     children: {
       control: 'text',
       description: '카드 내용',

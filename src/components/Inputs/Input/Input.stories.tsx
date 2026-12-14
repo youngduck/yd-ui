@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Meta, StoryObj } from '@storybook/react'
-import { Input, type InputSize, type InputColor, type InputVariant } from './Input'
+import { Input } from './Input'
+import { inputArgTypes } from './Input.gen'
 
 const meta: Meta<typeof Input> = {
   title: 'Components/Input/Input',
@@ -30,21 +31,7 @@ YD-UI 디자인 시스템의 기본 입력 필드 컴포넌트입니다.
   },
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      options: ['input', 'search'] as InputVariant[],
-      control: { type: 'select' },
-      description: '입력 필드 variant (search 는 검색 아이콘 포함)',
-    },
-    size: {
-      options: ['sm', 'md', 'lg', 'full'] as InputSize[],
-      control: { type: 'select' },
-      description: '입력 필드 너비 사이즈',
-    },
-    color: {
-      options: ['white', 'primary-400', 'primary-100'] as InputColor[],
-      control: { type: 'select' },
-      description: '테두리·텍스트·placeholder·아이콘 색상',
-    },
+    ...inputArgTypes,
     disabled: {
       control: { type: 'boolean' },
       description: '입력 필드 비활성화 여부',

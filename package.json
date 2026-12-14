@@ -41,7 +41,7 @@
     "dist/index.css"
   ],
   "scripts": {
-    "build": "rollup -c && node scripts/build-theme-css.js",
+    "build": "node scripts/gen-specs.js --check && rollup -c && node scripts/build-theme-css.js",
     "watch": "rollup -c -w",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -53,7 +53,9 @@
     "lint:fix": "eslint src --ext .js,.jsx,.ts,.tsx --fix",
     "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx}\"",
     "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx}\"",
-    "check": "npm run lint && npm run format:check",
+    "specs": "node scripts/gen-specs.js",
+    "specs:check": "node scripts/gen-specs.js --check",
+    "check": "npm run specs:check && npm run lint && npm run format:check",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -126,7 +128,8 @@
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.38.0",
     "vitepress": "^1.6.3",
-    "vitest": "^2.1.9"
+    "vitest": "^2.1.9",
+    "yaml": "^2.9.1"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",

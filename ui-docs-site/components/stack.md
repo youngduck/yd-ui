@@ -35,12 +35,14 @@ function App() {
 <Stack gap="lg">폼 필드·섹션 사이 (24px)</Stack>
 ```
 
+<!-- @generated:stack — specs/stack.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Props
 
-| Prop    | Type                                        | Default     | Description        |
-|---------|---------------------------------------------|-------------|--------------------|
-| `gap`   | `'sm' \| 'md' \| 'lg'`                      | `'md'`      | 자식 사이 수직 간격 |
-| `align` | `'start' \| 'center' \| 'end' \| 'stretch'` | `'stretch'` | 교차축(가로) 정렬  |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `gap` | `'sm' \| 'md' \| 'lg'` | `'md'` | 자식 사이 수직 간격<br>sm: 8px<br>md: 16px<br>lg: 24px |
+| `align` | `'start' \| 'center' \| 'end' \| 'stretch'` | `'stretch'` | 교차축(가로) 정렬 |
+<!-- @end:stack -->
 
 Stack은 표준 HTML div 요소의 모든 속성을 지원합니다.
 

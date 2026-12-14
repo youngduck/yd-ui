@@ -1,25 +1,11 @@
 import { Meta, StoryObj } from '@storybook/react'
-import { Button, type ButtonSize, type ButtonVariant, type ButtonColor } from './Button'
+import { Button, type ButtonSize } from './Button'
+import { buttonArgTypes, buttonDocsDescription } from './Button.gen'
 
 const meta: Meta<typeof Button> = {
   component: Button,
-  argTypes: {
-    size: {
-      options: ['sm', 'md', 'lg', 'full'] as ButtonSize[],
-      control: { type: 'select' },
-    },
-    variant: {
-      options: ['fill', 'outlined'] as ButtonVariant[],
-      control: { type: 'select' },
-    },
-    color: {
-      options: ['primary'] as ButtonColor[],
-      control: { type: 'select' },
-    },
-    disabled: {
-      control: { type: 'boolean' },
-    },
-  },
+  argTypes: buttonArgTypes,
+  parameters: { docs: { description: { component: buttonDocsDescription } } },
 }
 
 export default meta

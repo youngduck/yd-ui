@@ -1,0 +1,69 @@
+# DatePicker 단일 소스. 변형·토큰·Props 표는 여기서만 고친다. 동작(상태·이벤트·키보드)은 DatePicker.tsx 에서 고친다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/components/Calendars/DatePicker/DatePicker.gen.ts  cva · 타입 · Storybook argTypes
+#   src/styles/token.semantic.css                          @generated:calendar 영역의 토큰
+#   ui-docs-site/components/date-picker.md                 @generated 영역(Props 표)
+# Calendar 토큰은 DatePicker · MonthPicker · YearPicker 가 같이 쓴다. 여기서만 고친다.
+name: DatePicker
+description: 연·월·일을 고르는 달력 피커. 값은 YYYY-MM-DD 문자열.
+source: src/components/Calendars/DatePicker/DatePicker.tsx
+className: yds-calendar
+variants:
+  size:
+    description: 트리거 너비
+    default: md
+    options:
+      sm: { class: yds-calendar-sm, description: 200px }
+      md: { class: yds-calendar-md, description: 300px }
+      lg: { class: yds-calendar-lg, description: 400px }
+      full: { class: yds-calendar-full, description: 부모 너비 100% }
+tokenRegion: calendar
+tokens:
+  - group: Calendar Spacing Tokens
+    vars:
+      --calendar-size-sm-width: 200px
+      --calendar-size-md-width: 300px
+      --calendar-size-lg-width: 400px
+      --calendar-trigger-height: 48px
+      --calendar-trigger-padding-x: 12px
+      --calendar-border-width: 2px
+      --calendar-border-radius: var(--yds-border-radius)
+      --calendar-panel-min-width: 296px
+      --calendar-panel-padding: 12px
+      --calendar-panel-gap: 8px
+      --calendar-grid-gap: 4px
+      --calendar-cell-height: 34px
+      --calendar-cell-border-radius: var(--yds-border-radius)
+      --calendar-nav-button-size: 28px
+      --calendar-trigger-typography-font-size: var(--font-size-yds-b2)
+      --calendar-trigger-typography-line-height: var(--line-height-yds-b2)
+      --calendar-trigger-typography-font-weight: var(--font-weight-yds-b2)
+      --calendar-typography-font-size: var(--font-size-yds-c1m)
+      --calendar-typography-line-height: var(--line-height-yds-c1m)
+      --calendar-typography-font-weight: var(--font-weight-yds-c1m)
+      --calendar-typography-font-family: var(--font-yds-wanted)
+  - group: Calendar Color Tokens
+    vars:
+      --color-calendar-trigger-border: var(--color-border-primary-light)
+      --color-calendar-trigger-text: var(--color-font-primary-light)
+      --color-calendar-trigger-placeholder: var(--color-secondary-50)
+      --color-calendar-panel-bg: var(--color-background-secondary)
+      --color-calendar-panel-border: var(--color-border-primary-light)
+      --color-calendar-header-text: var(--color-white)
+      --color-calendar-nav-button-text: var(--color-font-primary-light)
+      --color-calendar-nav-button-text-hover: var(--color-white)
+      --color-calendar-weekday-text: var(--color-secondary-50)
+      --color-calendar-cell-text: var(--color-white)
+      --color-calendar-cell-bg-hover: var(--color-background-primary)
+      --color-calendar-cell-outside-text: var(--color-secondary-50)
+      --color-calendar-cell-selected-bg: var(--color-primary-400)
+      --color-calendar-cell-selected-text: var(--color-black)
+      --color-calendar-cell-today-border: var(--color-primary-100)
+      --color-calendar-focus-ring: var(--color-white)
+props:
+  - { name: value, type: string, default: "-", description: "현재 선택된 값, `YYYY-MM-DD` 형식 (필수)" }
+  - { name: onValueChange, type: "(value: string) => void", default: "-", description: 값 변경 시 호출되는 콜백 (필수) }
+  - { name: minYear, type: number, default: "1900", description: 선택 가능한 최소 연도 }
+  - { name: maxYear, type: number, default: "2100", description: 선택 가능한 최대 연도 }
+  - { name: placeholder, type: string, default: "'날짜 선택'", description: 미선택 시 트리거에 표시할 문구 }
+  - { name: disabled, type: boolean, default: "false", description: 피커 전체 비활성화 여부 }

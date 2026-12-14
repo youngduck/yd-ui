@@ -4,26 +4,13 @@
  * 프로세스 설명: Card 와 동일하게 outlined(테두리) / filled(배경) 두 가지 variant 를 지원
  */
 import { clsx } from 'clsx'
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
+import { accordionVariants } from './Accordion.gen'
 import { useId, useRef, useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 
-const accordionVariants = cva('yds-accordion', {
-  variants: {
-    variant: {
-      /** 테두리로 영역을 구분 (기본) */
-      outlined: 'yds-accordion-outlined',
-      /** 배경색으로 영역을 구분 */
-      filled: 'yds-accordion-filled',
-    },
-  },
-  defaultVariants: {
-    variant: 'outlined',
-  },
-})
-
-// 타입 export
-export type AccordionVariant = VariantProps<typeof accordionVariants>['variant']
+// 변형·클래스는 specs/accordion.yaml 에서 생성된다 (Accordion.gen.ts).
+export type { AccordionVariant } from './Accordion.gen'
 
 export type AccordionItem = {
   /** 헤더에 노출되는 라벨. 문자열뿐 아니라 임의의 JSX 도 넣을 수 있다 */

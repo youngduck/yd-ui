@@ -52,17 +52,19 @@ const [occurredOn, setOccurredOn] = useState('')
 | `Home` / `End` | 현재 주의 처음(일요일) / 끝(토요일)으로 포커스 이동 |
 | `Escape` | 패널 닫기 + 트리거로 포커스 복귀 |
 
+<!-- @generated:date-picker — specs/date-picker.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Props
 
-| Prop            | Type                              | Default       | Description                                 |
-|-----------------|-----------------------------------|---------------|---------------------------------------------|
-| `value`         | `string`                          | -             | 현재 선택된 값, `YYYY-MM-DD` 형식 (필수)    |
-| `onValueChange` | `(value: string) => void`         | -             | 값 변경 시 호출되는 콜백 (필수)             |
-| `minYear`       | `number`                          | `1900`        | 선택 가능한 최소 연도                       |
-| `maxYear`       | `number`                          | `2100`        | 선택 가능한 최대 연도                       |
-| `placeholder`   | `string`                          | `'날짜 선택'` | 미선택 시 트리거에 표시할 문구              |
-| `disabled`      | `boolean`                         | `false`       | 피커 전체 비활성화 여부                     |
-| `size`          | `'sm' \| 'md' \| 'lg' \| 'full'`  | `'md'`        | 트리거 너비 사이즈 (200 / 300 / 400 / 100%) |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | `'sm' \| 'md' \| 'lg' \| 'full'` | `'md'` | 트리거 너비<br>sm: 200px<br>md: 300px<br>lg: 400px<br>full: 부모 너비 100% |
+| `value` | `string` | - | 현재 선택된 값, `YYYY-MM-DD` 형식 (필수) |
+| `onValueChange` | `(value: string) => void` | - | 값 변경 시 호출되는 콜백 (필수) |
+| `minYear` | `number` | `1900` | 선택 가능한 최소 연도 |
+| `maxYear` | `number` | `2100` | 선택 가능한 최대 연도 |
+| `placeholder` | `string` | `'날짜 선택'` | 미선택 시 트리거에 표시할 문구 |
+| `disabled` | `boolean` | `false` | 피커 전체 비활성화 여부 |
+<!-- @end:date-picker -->
 
 DatePicker는 표준 HTML div 요소의 속성(`onChange` 제외)을 함께 지원합니다.
 

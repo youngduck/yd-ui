@@ -1,0 +1,32 @@
+# Modal 단일 소스. 변형·토큰·Props 표는 여기서만 고친다. 동작(상태·이벤트·키보드)은 Modal.tsx 에서 고친다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/components/Overlays/Modal/Modal.gen.ts  cva · 타입 · Storybook argTypes
+#   src/styles/token.semantic.css               @generated:modal 영역의 토큰
+name: Modal
+description: modalOpen 으로 여는 대화상자. 크기는 config.size 로 고른다 (기본값 없음 — 꼭 지정).
+source: src/components/Overlays/Modal/Modal.tsx
+className: yds-modal
+docs: false
+variants:
+  size:
+    description: 모달 크기 (너비 × 높이)
+    options:
+      sm: { class: yds-modal-size-sm, description: 320 × 400px }
+      md: { class: yds-modal-size-md, description: 480 × 600px }
+      lg: { class: yds-modal-size-lg, description: 640 × 800px }
+      xl: { class: yds-modal-size-xl, description: 800 × 900px }
+tokens:
+  - group: Modal Spacing Tokens
+    vars:
+      --modal-size-sm-width: 320px
+      --modal-size-sm-height: 400px
+      --modal-size-sm-max-height: 400px
+      --modal-size-md-width: 480px
+      --modal-size-md-height: 600px
+      --modal-size-md-max-height: 600px
+      --modal-size-lg-width: 640px
+      --modal-size-lg-height: 800px
+      --modal-size-lg-max-height: 800px
+      --modal-size-xl-width: 800px
+      --modal-size-xl-height: 900px
+      --modal-size-xl-max-height: 900px

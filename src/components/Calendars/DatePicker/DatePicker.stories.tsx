@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Meta, StoryObj } from '@storybook/react'
-import { DatePicker, type DatePickerSize } from './DatePicker'
+import { DatePicker } from './DatePicker'
+import { datePickerArgTypes } from './DatePicker.gen'
 
 const meta: Meta<typeof DatePicker> = {
   title: 'Components/Calendar/DatePicker',
@@ -31,11 +32,7 @@ YD-UI 디자인 시스템의 연+월+일 선택 달력 컴포넌트입니다.
   },
   tags: ['autodocs'],
   argTypes: {
-    size: {
-      options: ['sm', 'md', 'lg', 'full'] as DatePickerSize[],
-      control: { type: 'select' },
-      description: '트리거 너비 사이즈',
-    },
+    ...datePickerArgTypes,
     value: {
       control: false,
       description: '현재 선택된 값 (YYYY-MM-DD 형식, 제어 컴포넌트)',

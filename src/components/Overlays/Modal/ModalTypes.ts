@@ -1,7 +1,8 @@
-import { cva, type VariantProps } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
+import { modalVariants } from './Modal.gen' // 변형·클래스는 specs/modal.yaml 에서 생성된다
 import { ReactNode } from 'react'
 
-export interface IModal extends VariantProps<typeof modalSizeVariants> {
+export interface IModal extends VariantProps<typeof modalVariants> {
   onClose: () => void
   children: React.ReactNode
   /** 상단에 고정되는 제목 영역 (스크롤되지 않음) */
@@ -9,17 +10,6 @@ export interface IModal extends VariantProps<typeof modalSizeVariants> {
   /** 하단에 고정되는 버튼 영역 (스크롤되지 않음) */
   footer?: React.ReactNode
 }
-
-export const modalSizeVariants = cva('yds-modal', {
-  variants: {
-    size: {
-      sm: 'yds-modal-size-sm',
-      md: 'yds-modal-size-md',
-      lg: 'yds-modal-size-lg',
-      xl: 'yds-modal-size-xl',
-    },
-  },
-})
 
 export interface IModalConfig {
   size: 'sm' | 'md' | 'lg' | 'xl'

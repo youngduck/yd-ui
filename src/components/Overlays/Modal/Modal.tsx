@@ -4,7 +4,8 @@
  * 프로세스 설명: 프로세스 복잡시 노션링크 첨부권장
  */
 import React, { useCallback, useId, useMemo, useState } from 'react'
-import { IModal, modalSizeVariants } from './ModalTypes'
+import { modalVariants } from './Modal.gen'
+import { IModal } from './ModalTypes'
 import { ModalSlotContext } from './ModalSlotContext'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { useScrollLock } from '../hooks/useScrollLock'
@@ -61,7 +62,7 @@ export const Modal = ({ onClose, children, size, title, footer }: IModal) => {
       <div className="yds-modal-backdrop" onClick={handleCloseBubble} onKeyDown={handleKeyDown} tabIndex={-1}>
         <div
           ref={focusTrapRef}
-          className={modalSizeVariants({ size })}
+          className={modalVariants({ size })}
           role="dialog"
           aria-modal="true"
           aria-labelledby={showHeader ? titleId : undefined}
