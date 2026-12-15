@@ -38,12 +38,14 @@ toast({
 
 ## API
 
+<!-- @generated:toast — specs/toast.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ### toast 옵션
 
 | 옵션 | 타입 | 기본값 | 설명 |
-|------|------|--------|------|
+|------|------|------|------|
 | `content` | `ReactNode` | - | 토스트 내용 (필수) |
 | `duration` | `number` | `2000` | 표시 시간 (ms) |
+<!-- @end:toast -->
 
 ## 접근성
 

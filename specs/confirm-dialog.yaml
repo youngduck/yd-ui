@@ -1,0 +1,24 @@
+# ConfirmDialog 단일 소스. 토큰·옵션 표는 여기서만 고친다. 동작(포커스 트랩·Escape·비동기 확인)은 ConfirmDialog.tsx 에서 고친다.
+# 모양 prop 이 없고 안의 버튼은 Button(cva)을 쓰므로 cva(variants)는 두지 않는다. z-index 는 Z-index Tokens 에 둔다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/styles/token.semantic.css               @generated:confirm-dialog 영역의 토큰
+#   ui-docs-site/components/confirm-dialog.md   @generated 영역(confirmDialog 옵션 표)
+name: ConfirmDialog
+description: 되돌리기 어려운 동작 전에 확인을 받는 대화상자. useOverlay().confirmDialog 로 띄운다.
+source: src/components/Overlays/ConfirmDialog/ConfirmDialog.tsx
+tokens:
+  - group: ConfirmDialog Tokens
+    vars:
+      --confirm-dialog-width: 360px
+      --confirm-dialog-max-width: 90vw
+      --confirm-dialog-padding: 24px
+      --confirm-dialog-gap: 12px
+propsHeading: "### confirmDialog 옵션"
+propsColumns: [옵션, 타입, 기본값, 설명]
+props:
+  - { name: title, type: string, description: 다이얼로그 제목 (필수) }
+  - { name: description, type: ReactNode, description: 부가 설명 }
+  - { name: confirmText, type: string, default: "'확인'", description: 확인 버튼 텍스트 }
+  - { name: cancelText, type: string, default: "'취소'", description: 취소 버튼 텍스트 }
+  - { name: onConfirm, type: "() => void | Promise<void>", description: 확인 시 콜백 (필수) }
+  - { name: onCancel, type: "() => void", description: 취소 시 콜백 }

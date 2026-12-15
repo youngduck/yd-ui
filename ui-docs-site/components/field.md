@@ -51,15 +51,17 @@ function App() {
 </Stack>
 ```
 
+<!-- @generated:field — specs/field.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Props
 
-| Prop          | Type              | Default | Description                              |
-|---------------|-------------------|---------|------------------------------------------|
-| `label`       | `string`          | -       | 입력 위에 표시되는 라벨 (필수)           |
-| `description` | `string`          | -       | 입력 아래 보조 설명                      |
-| `error`       | `string`          | -       | 에러 메시지. 지정 시 설명 대신 표시      |
-| `required`    | `boolean`         | `false` | 필수 입력 표시(*) 여부                   |
-| `children`    | `React.ReactNode` | -       | 라벨이 감쌀 입력 요소 (필수)             |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` | - | 입력 위에 표시되는 라벨 (필수) |
+| `description` | `string` | - | 입력 아래 보조 설명 |
+| `error` | `string` | - | 에러 메시지. 지정 시 설명 대신 표시 |
+| `required` | `boolean` | `false` | 필수 입력 표시(*) 여부 |
+| `children` | `React.ReactNode` | - | 라벨이 감쌀 입력 요소 (필수) |
+<!-- @end:field -->
 
 Field는 표준 HTML div 요소의 속성을 함께 지원합니다. children 이 단일 요소일 때만 `id` / `aria-describedby` / `aria-invalid` 가 자동 주입되며, 이미 `id` 를 가진 요소는 기존 id 로 라벨이 연결됩니다.
 

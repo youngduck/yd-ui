@@ -1,0 +1,30 @@
+# Toast 단일 소스. 토큰·옵션 표는 여기서만 고친다. 동작(표시 시간·쌓임·aria-live)은 Toast.tsx·useOverlay 에서 고친다.
+# 모양 prop 이 없어 cva(variants)는 두지 않는다. 표시 순서를 정하는 --z-index-toast 는 다른 오버레이와 함께 보려고 Z-index Tokens 에 둔다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/styles/token.semantic.css      @generated:toast 영역의 토큰
+#   ui-docs-site/components/toast.md   @generated 영역(toast 옵션 표)
+name: Toast
+description: 잠깐 떴다 사라지는 알림. useOverlay().toast 로 띄운다.
+source: src/components/Overlays/Toast/Toast.tsx
+tokens:
+  - group: Toast Tokens
+    vars:
+      --toast-min-width: 280px
+      --toast-max-width: 420px
+      --toast-padding-x: 16px
+      --toast-padding-y: 12px
+      --toast-border-width: 2px
+      --toast-border-radius: var(--yds-border-radius)
+      --toast-gap: 8px
+      --toast-typography-font-size: var(--font-size-yds-b2)
+      --toast-typography-line-height: var(--line-height-yds-b2)
+      --toast-typography-font-weight: var(--font-weight-yds-b2)
+      --toast-typography-font-family: var(--font-yds-wanted)
+      --color-toast-bg: var(--color-background-tertiary)
+      --color-toast-text: var(--color-white)
+      --color-toast-border: var(--color-secondary-50)
+propsHeading: "### toast 옵션"
+propsColumns: [옵션, 타입, 기본값, 설명]
+props:
+  - { name: content, type: ReactNode, description: 토스트 내용 (필수) }
+  - { name: duration, type: number, default: "2000", description: 표시 시간 (ms) }

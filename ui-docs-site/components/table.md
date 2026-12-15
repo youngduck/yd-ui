@@ -179,6 +179,7 @@ Table은 다음 하위 컴포넌트들로 구성됩니다:
 - `Th`: 테이블 헤더 셀
 - `Td`: 테이블 데이터 셀
 
+<!-- @generated:table — specs/table.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Table Props
 
 | Prop | Type | Default | Description |
@@ -186,15 +187,18 @@ Table은 다음 하위 컴포넌트들로 구성됩니다:
 | `scrollable` | `boolean` | `false` | 스크롤 가능 여부 |
 | `scrollClassName` | `string` | - | 스크롤 영역 클래스 (scrollable이 true일 때 필수) |
 | `className` | `string` | `''` | 추가 CSS 클래스 |
+<!-- @end:table -->
 
 Table은 표준 HTML table 요소의 모든 속성을 지원합니다.
 
+<!-- @generated:table-th — specs/table.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Th Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `sortable` | `boolean` | `false` | 이 컬럼의 정렬 기능 활성화 여부. `true`면 헤더 클릭으로 정렬됩니다. |
 | `className` | `string` | - | 추가 CSS 클래스 |
+<!-- @end:table-th -->
 
 `Th`는 표준 HTML `th` 요소의 모든 속성을 지원합니다.
 
@@ -260,11 +264,13 @@ import type { TableProps, ThProps, ColGroupProps, ColProps, SortDirection } from
 
 `SortDirection`은 정렬 방향 타입입니다: `'asc' | 'desc' | null`
 
+<!-- @generated:table-col — specs/table.yaml 에서 생성. 이 영역은 직접 고치지 말 것 -->
 ## Col Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Tailwind 클래스로 열 너비 지정 (예: `w-[200px]`, `w-1/4`) |
+<!-- @end:table-col -->
 
 `Col`은 표준 HTML `col` 요소의 모든 속성을 지원합니다.
 

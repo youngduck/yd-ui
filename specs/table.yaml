@@ -1,0 +1,40 @@
+# Table 단일 소스. 토큰·Props 표는 여기서만 고친다. 동작(정렬·sticky 헤더)은 Table.tsx·useTableSort 에서 고친다.
+# 모양 prop 이 없고 정렬 화살표·sticky 는 상태라 cva(variants)는 두지 않는다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/styles/token.semantic.css       @generated:table 영역의 토큰
+#   ui-docs-site/components/table.md    @generated:table · table-th · table-col 영역(Props 표 3개)
+name: Table
+description: 합성 컴포넌트로 조립하는 표. 컬럼 정렬과 스크롤 시 고정 헤더를 지원한다.
+source: src/components/Table/Table.tsx
+tokens:
+  - group: Table Tokens
+    vars:
+      --color-table-wrapper-bg: var(--color-secondary-300)
+      --color-table-header-bg: var(--color-secondary-200)
+      --color-table-row-bg: var(--color-secondary-300)
+      --color-table-row-bg-striped: var(--color-secondary-200)
+      --color-table-border: var(--color-border-divider)
+      --color-table-border-header: var(--color-border-divider)
+      --color-table-text: var(--color-white)
+      --color-table-text-header: var(--color-primary-100)
+  - group: Table Spacing Tokens
+    vars:
+      --table-cell-padding-x: 16px
+      --table-cell-padding-y: 10px
+      --table-cell-height: 40px
+      --table-header-height: 40px
+propsHeading: Table Props
+props:
+  - { name: scrollable, type: boolean, default: "false", description: 스크롤 가능 여부 }
+  - { name: scrollClassName, type: string, description: 스크롤 영역 클래스 (scrollable이 true일 때 필수) }
+  - { name: className, type: string, default: "''", description: 추가 CSS 클래스 }
+tables:
+  - region: table-th
+    heading: Th Props
+    props:
+      - { name: sortable, type: boolean, default: "false", description: "이 컬럼의 정렬 기능 활성화 여부. `true`면 헤더 클릭으로 정렬됩니다." }
+      - { name: className, type: string, description: 추가 CSS 클래스 }
+  - region: table-col
+    heading: Col Props
+    props:
+      - { name: className, type: string, description: "Tailwind 클래스로 열 너비 지정 (예: `w-[200px]`, `w-1/4`)" }
