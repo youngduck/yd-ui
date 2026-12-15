@@ -32,6 +32,19 @@ export const parseDateValue = (value: string): { year: number; month: number; da
   return { year, month, day }
 }
 
+/** 'YYYY-MM-DDTHH:mm' 형식 문자열을 날짜 + 시·분으로 변환. 없는 날짜·시각이면 null */
+export const parseDateTimeValue = (
+  value: string,
+): { year: number; month: number; day: number; hour: number; minute: number } | null => {
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})$/.exec(value)
+  if (!match) return null
+  const date = parseDateValue(match[1])
+  const hour = Number(match[2])
+  const minute = Number(match[3])
+  if (!date || hour > 23 || minute > 59) return null
+  return { ...date, hour, minute }
+}
+
 /** 연도를 'YYYY' 값 문자열로 변환 */
 export const formatYearValue = (year: number) => String(year)
 
@@ -40,6 +53,10 @@ export const formatYearMonthValue = (year: number, month: number) => `${year}-${
 
 /** 연/월/일을 'YYYY-MM-DD' 값 문자열로 변환 */
 export const formatDateValue = (year: number, month: number, day: number) => `${year}-${pad2(month)}-${pad2(day)}`
+
+/** 날짜 + 시·분을 'YYYY-MM-DDTHH:mm' 값 문자열로 변환 (input type="datetime-local" 과 같은 형식) */
+export const formatDateTimeValue = (year: number, month: number, day: number, hour: number, minute: number) =>
+  `${formatDateValue(year, month, day)}T${pad2(hour)}:${pad2(minute)}`
 
 /** 해당 월의 일수 */
 export const getDaysInMonth = (year: number, month: number) => new Date(year, month, 0).getDate()
@@ -54,8 +71,7 @@ export const getToday = () => {
 }
 
 /** 연도를 minYear ~ maxYear 범위로 제한 */
-export const clampYear = (year: number, minYear: number, maxYear: number) =>
-  Math.min(Math.max(year, minYear), maxYear)
+export const clampYear = (year: number, minYear: number, maxYear: number) => Math.min(Math.max(year, minYear), maxYear)
 
 /**
  * 그리드 키보드 탐색 공통 계산.
