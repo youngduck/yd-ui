@@ -1,0 +1,68 @@
+# @youngduck/yd-ui
+
+> YD-Design System(YDS) 기반 React 19 + Tailwind CSS v4 + TypeScript UI 컴포넌트 라이브러리입니다. 디자인 토큰(`yds-*`), CVA 기반 variant 시스템, WAI-ARIA 접근성을 제공하며 메인 엔트리(`@youngduck/yd-ui`)와 서브패스 엔트리(`@youngduck/yd-ui/Overlays`, `@youngduck/yd-ui/Cards`, `@youngduck/yd-ui/Table`, `@youngduck/yd-ui/HorizonDragScroll`)로 트리 쉐이킹을 지원합니다.
+
+## 핵심 설정 요약
+
+- Peer Dependencies: `react >= 19.1.0`, `react-dom >= 19.1.0`, `tailwindcss >= 4.0.0`
+- CSS 진입 파일 import 순서 (필수):
+  1. `@import "tailwindcss";`
+  2. `@import "@youngduck/yd-ui/theme.css";` (Tailwind `@theme` 색·간격·폰트 및 `text-yds-*` 유틸 등록)
+  3. `@import "@youngduck/yd-ui/styles";` (`:root` 디자인 토큰 변수 및 `yds-*` 컴포넌트 CSS)
+- 오버레이(`Modal`, `Toast`, `ConfirmDialog`) 사용 시 앱 최상단에 `<OverlayProvider>` 필수
+
+## 시작하기
+
+- [설치 가이드](https://yds-yd-ui.vercel.app/guide/installation.html): 패키지 설치, Tailwind CSS v4 및 `theme.css` / `styles` 불러오기 방법
+- [Next.js 가이드](https://yds-yd-ui.vercel.app/guide/nextjs.html): Next.js App Router 및 `@tailwindcss/postcss` 환경 설정
+
+## 디자인 토큰
+
+- [토큰 개요](https://yds-yd-ui.vercel.app/tokens/overview.html): Primitive / Semantic / Component 3계층 토큰 체계
+- [Color](https://yds-yd-ui.vercel.app/tokens/color.html): Primary·Secondary·Background·Border·System 상태 색상 토큰
+- [Typography](https://yds-yd-ui.vercel.app/tokens/typography.html): Wanted Sans Variable 기반 `text-yds-h1` ~ `text-yds-c2r` 유틸리티
+- [Spacing & Border](https://yds-yd-ui.vercel.app/tokens/spacing.html): 4px 스케일 간격(`--spacing-*`) 및 보더·반경 토큰
+
+## 기본 컴포넌트 (`@youngduck/yd-ui`)
+
+- [Button](https://yds-yd-ui.vercel.app/components/button.html): `variant` (`fill`, `outlined`), `size` (`sm`, `md`, `lg`, `full`), `color` (`primary`)
+- [Input](https://yds-yd-ui.vercel.app/components/input.html): `variant` (`input`, `search`), `size`, `color` (`white`, `primary-100`, `primary-400`)
+- [NumberInput](https://yds-yd-ui.vercel.app/components/number-input.html): 천 단위 콤마·`min`/`max`/`step`·`prefix`/`suffix`·방향키 증감 지원 숫자 입력
+- [CheckBox](https://yds-yd-ui.vercel.app/components/checkbox.html): `shape` (`square`, `check`) 및 `indeterminate` 지원 체크박스
+- [Switch](https://yds-yd-ui.vercel.app/components/switch.html): `size` (`sm`, `md`, `lg`) 즉시 적용 on/off 토글, `role="switch"`·제어/비제어 지원
+- [SelectBox](https://yds-yd-ui.vercel.app/components/selectbox.html): `useSelectBox` 훅 기반 드롭다운 셀렉트(검색·키보드 탐색 지원)
+- [Chips](https://yds-yd-ui.vercel.app/components/chips.html): `variant` (`fill`, `outlined`), `color` (`primary`) 뱃지/태그 컴포넌트
+- [Tabs](https://yds-yd-ui.vercel.app/components/tabs.html): `variant` (`segmented`, `underline`), `size` (`sm`, `md`, `lg`), 키보드 로빙 탭인덱스 지원
+- [Accordion](https://yds-yd-ui.vercel.app/components/accordion.html): `variant` (`outlined`, `filled`) 접기/펼치기 패널
+
+## 레이아웃 (`@youngduck/yd-ui`)
+
+- [Stack](https://yds-yd-ui.vercel.app/components/stack.html): 수직 방향 flex 간격(`sm`, `md`, `lg`) 레이아웃
+- [Inline](https://yds-yd-ui.vercel.app/components/inline.html): 수평 방향 flex 간격 및 정렬 레이아웃
+- [Field](https://yds-yd-ui.vercel.app/components/field.html): 라벨·필수 표시·설명·에러(`role="alert"`) 및 `aria-describedby`/`aria-invalid` 자동 연결 폼 필드 래퍼
+
+## 달력 (`@youngduck/yd-ui`)
+
+- [YearPicker](https://yds-yd-ui.vercel.app/components/year-picker.html): 연도 선택 피커
+- [MonthPicker](https://yds-yd-ui.vercel.app/components/month-picker.html): 연·월 선택 피커
+- [DatePicker](https://yds-yd-ui.vercel.app/components/date-picker.html): 날짜 선택 캘린더 피커
+- [DateTimePicker](https://yds-yd-ui.vercel.app/components/date-time-picker.html): 날짜 + 시·분 선택 피커, 값 `YYYY-MM-DDTHH:mm`, `minuteStep`, 확인 버튼으로 반영
+
+## 서브패스 컴포넌트
+
+- [Card](https://yds-yd-ui.vercel.app/components/card.html): `@youngduck/yd-ui/Cards` — `outlined` / `filled` 표면 컨테이너
+- [PagedCard](https://yds-yd-ui.vercel.app/components/paged-card.html): `@youngduck/yd-ui/Cards` — 페이지 전환형 합성 카드 (`PagedCardHeader`, `PagedCardPage`, `PagedCardDots`)
+- [Table](https://yds-yd-ui.vercel.app/components/table.html): `@youngduck/yd-ui/Table` — 합성 테이블 (`ColGroup`, `Col`, `THead`, `TBody`, `Tr`, `Th`, `Td`, 컬럼 정렬 및 sticky 헤더)
+- [HorizonDragScroll](https://yds-yd-ui.vercel.app/components/horizon-drag-scroll.html): `@youngduck/yd-ui/HorizonDragScroll` — 마우스/터치 가로 드래그 스크롤 컨테이너
+
+## 오버레이 (`@youngduck/yd-ui/Overlays`)
+
+- [Modal](https://yds-yd-ui.vercel.app/components/modal.html): `OverlayProvider` + `useOverlay().modalOpen`, `config.title`/`config.footer` 및 Context Portal 슬롯 컴포넌트(`ModalHeader`, `ModalFooter`), 포커스 트랩, 배경 스크롤 잠금
+- [Toast](https://yds-yd-ui.vercel.app/components/toast.html): `useOverlay().toast` 알림 토스트
+- [ConfirmDialog](https://yds-yd-ui.vercel.app/components/confirm-dialog.html): `useOverlay().confirmDialog` 확인/취소 다이얼로그
+
+## Optional
+
+- [Storybook (Chromatic)](https://main--690969bfd75edb1c2e672267.chromatic.com/): 라이브 컴포넌트 인터랙션 및 시각 프리뷰
+- [CHANGELOG](https://github.com/youngduck/yd-ui/blob/main/CHANGELOG.md): 버전별 변경 이력
+- [GitHub Repository](https://github.com/youngduck/yd-ui): 소스 코드 및 이슈 트래커

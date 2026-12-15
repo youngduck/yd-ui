@@ -1,3 +1,19 @@
+## [0.27.3] - 2026-12-15
+
+**Branch**: `ui-v0.27.3-스위치추가`
+### 추가
+- feat: 문서 사이트에 AI 도구용 llms.txt 추가
+- feat: 날짜+시·분을 고르는 DateTimePicker 추가
+- feat: 토글 Switch 컴포넌트 추가, 새 컴포넌트 문서·llms.txt 등록
+
+### 수정
+- fix: 달력 피커 셀·트리거 className 공백 누락 수정
+
+### 변경
+- docs: Storybook Overview 에 Switch·DateTimePicker 추가
+- chore: v0.27.3 버전 범프
+
+---
 ## [0.27.2] - 2026-12-14
 
 **Branch**: `ui-v0.27.2-토큰YAML전환`

@@ -214,4 +214,83 @@
   .yds-calendar-cell-today:focus-visible {
     box-shadow: 0 0 0 2px var(--color-calendar-focus-ring);
   }
+
+  /* DateTimePicker — 왼쪽 날짜 그리드, 오른쪽 시·분 목록, 아래 확인 바 */
+  .yds-calendar-datetime {
+    display: flex;
+    gap: var(--calendar-panel-gap);
+  }
+
+  .yds-calendar-datetime-date {
+    display: flex;
+    flex-direction: column;
+    gap: var(--calendar-panel-gap);
+    width: calc(var(--calendar-panel-min-width) - 2 * var(--calendar-panel-padding) - 2 * var(--calendar-border-width));
+  }
+
+  .yds-calendar-time {
+    display: flex;
+    flex-direction: column;
+    gap: var(--calendar-panel-gap);
+    width: var(--calendar-time-column-width);
+  }
+
+  /* 높이를 0 에서 늘려 날짜 그리드 높이에 맞춘다 — 목록 길이가 패널 높이를 밀어내지 않게 */
+  .yds-calendar-time-list {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--calendar-grid-gap);
+    position: relative;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-calendar-time-scrollbar) transparent;
+  }
+
+  .yds-calendar-time-list .yds-calendar-cell {
+    flex-shrink: 0;
+  }
+
+  .yds-calendar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--calendar-panel-gap);
+    padding-top: var(--calendar-panel-gap);
+    border-top: 1px solid var(--color-calendar-footer-border);
+  }
+
+  .yds-calendar-footer-label {
+    color: var(--color-calendar-footer-text);
+    font-size: var(--calendar-typography-font-size);
+    line-height: var(--calendar-typography-line-height);
+    font-weight: var(--calendar-typography-font-weight);
+    font-family: var(--calendar-typography-font-family);
+  }
+
+  .yds-calendar-confirm {
+    flex-shrink: 0;
+    height: var(--calendar-confirm-height);
+    padding: 0 var(--calendar-confirm-padding-x);
+    background-color: var(--color-calendar-confirm-bg);
+    border: none;
+    border-radius: var(--calendar-cell-border-radius);
+    color: var(--color-calendar-confirm-text);
+    font-size: var(--calendar-typography-font-size);
+    line-height: var(--calendar-typography-line-height);
+    font-weight: var(--calendar-typography-font-weight);
+    font-family: var(--calendar-typography-font-family);
+    cursor: pointer;
+  }
+
+  .yds-calendar-confirm:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-calendar-focus-ring);
+  }
+
+  .yds-calendar-confirm:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
 }

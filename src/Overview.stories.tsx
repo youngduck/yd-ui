@@ -14,6 +14,8 @@ import { Accordion } from './components/Accordion'
 import { YearPicker } from './components/Calendars/YearPicker/YearPicker'
 import { MonthPicker } from './components/Calendars/MonthPicker/MonthPicker'
 import { DatePicker } from './components/Calendars/DatePicker/DatePicker'
+import { DateTimePicker } from './components/Calendars/DateTimePicker/DateTimePicker'
+import { Switch } from './components/Switch/Switch'
 import { Stack } from './components/Layouts/Stack/Stack'
 import { Table, THead, TBody, Tr, Th, Td } from './components/Table'
 
@@ -36,6 +38,7 @@ const OverviewPage: React.FC = () => {
   const [year, setYear] = useState('2026')
   const [month, setMonth] = useState('2026-07')
   const [date, setDate] = useState('2026-07-10')
+  const [dateTime, setDateTime] = useState('2026-07-10T14:30')
 
   const tabOptions = [
     { label: '전체', value: 'all' },
@@ -144,7 +147,7 @@ const OverviewPage: React.FC = () => {
           </Card>
         </div>
 
-        {/* 2행: Button, Input, CheckBox */}
+        {/* 2행: Button, Input, CheckBox · Switch */}
         <div className="grid grid-cols-3 gap-8">
           <Card variant="outlined" className="min-w-0">
             <h2 className="text-yds-h2 text-primary-300 mb-4">Button</h2>
@@ -195,6 +198,13 @@ const OverviewPage: React.FC = () => {
               <CheckBox value="Checked" checked={checked2} onCheckedChange={setChecked2} shape="square" />
               <CheckBox value="Check Shape" checked={checked3} onCheckedChange={setChecked3} shape="check" />
               <CheckBox value="Indeterminate" checked={false} onCheckedChange={() => {}} indeterminate shape="square" />
+            </div>
+            <h2 className="text-yds-h2 text-primary-300 mt-8 mb-4">Switch</h2>
+            <div className="flex flex-col gap-3">
+              <Switch size="sm" label="Small" defaultChecked />
+              <Switch size="md" label="Medium" />
+              <Switch size="lg" label="Large" defaultChecked />
+              <Switch label="Disabled" disabled />
             </div>
           </Card>
         </div>
@@ -277,6 +287,10 @@ const OverviewPage: React.FC = () => {
               <div>
                 <div className="text-yds-c1m mb-2 text-gray-300">DatePicker</div>
                 <DatePicker size="full" value={date} onValueChange={setDate} />
+              </div>
+              <div>
+                <div className="text-yds-c1m mb-2 text-gray-300">DateTimePicker</div>
+                <DateTimePicker size="full" value={dateTime} onValueChange={setDateTime} />
               </div>
             </div>
           </Card>

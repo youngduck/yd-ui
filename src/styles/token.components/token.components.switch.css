@@ -1,0 +1,85 @@
+/**
+ * Switch 컴포넌트 스타일.
+ * 숨긴 checkbox(role="switch") 뒤의 트랙·손잡이를 :checked 로 그린다.
+ * size 는 트랙·손잡이 크기 변수만 갈아 끼운다.
+ */
+@layer components {
+  .yds-switch {
+    --switch-track-width: var(--switch-track-width-md);
+    --switch-track-height: var(--switch-track-height-md);
+    --switch-thumb-size: var(--switch-thumb-size-md);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--switch-gap);
+    cursor: pointer;
+  }
+
+  .yds-switch-sm {
+    --switch-track-width: var(--switch-track-width-sm);
+    --switch-track-height: var(--switch-track-height-sm);
+    --switch-thumb-size: var(--switch-thumb-size-sm);
+  }
+
+  .yds-switch-lg {
+    --switch-track-width: var(--switch-track-width-lg);
+    --switch-track-height: var(--switch-track-height-lg);
+    --switch-thumb-size: var(--switch-thumb-size-lg);
+  }
+
+  .yds-switch-track {
+    position: relative;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: var(--switch-track-width);
+    height: var(--switch-track-height);
+    padding: var(--switch-track-padding);
+    border-radius: 9999px;
+    background-color: var(--color-switch-track);
+    transition: background-color 0.2s ease;
+  }
+
+  .yds-switch-thumb {
+    display: block;
+    width: var(--switch-thumb-size);
+    height: var(--switch-thumb-size);
+    border-radius: 9999px;
+    background-color: var(--color-switch-thumb);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+    transition: transform 0.2s ease;
+  }
+
+  .yds-switch-input:checked + .yds-switch-track {
+    background-color: var(--color-switch-track-checked);
+  }
+
+  .yds-switch-input:checked + .yds-switch-track .yds-switch-thumb {
+    transform: translateX(
+      calc(var(--switch-track-width) - var(--switch-thumb-size) - var(--switch-track-padding) * 2)
+    );
+  }
+
+  .yds-switch-input:focus-visible + .yds-switch-track {
+    box-shadow: 0 0 0 2px var(--color-switch-focus-ring);
+  }
+
+  .yds-switch-label {
+    font-size: var(--font-size-yds-b2);
+    line-height: var(--line-height-yds-b2);
+    font-weight: var(--font-weight-yds-b2);
+    font-family: var(--font-yds-wanted);
+    color: var(--color-switch-text);
+  }
+
+  .yds-switch-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .yds-switch-track,
+    .yds-switch-thumb {
+      transition: none;
+    }
+  }
+}
