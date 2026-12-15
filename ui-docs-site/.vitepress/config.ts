@@ -48,6 +48,7 @@ export default defineConfig({
             { text: 'Input', link: '/components/input' },
             { text: 'NumberInput', link: '/components/number-input' },
             { text: 'CheckBox', link: '/components/checkbox' },
+            { text: 'Switch', link: '/components/switch' },
             { text: 'SelectBox', link: '/components/selectbox' },
             { text: 'Chips', link: '/components/chips' },
             { text: 'Tabs', link: '/components/tabs' },
@@ -70,6 +71,7 @@ export default defineConfig({
             { text: 'YearPicker', link: '/components/year-picker' },
             { text: 'MonthPicker', link: '/components/month-picker' },
             { text: 'DatePicker', link: '/components/date-picker' },
+            { text: 'DateTimePicker', link: '/components/date-time-picker' },
           ],
         },
         {

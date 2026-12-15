@@ -102,6 +102,32 @@
   --checkbox-indicator-border-radius: 2px;
   /* @end:checkbox */
 
+  /* @generated:switch — specs/switch.yaml 의 tokens. 직접 고치지 말 것 */
+  /* Switch Spacing Tokens
+     손잡이 이동 거리 = 트랙 너비 - 손잡이 크기 - 안쪽 여백×2.
+     size 클래스가 --switch-track-width / --switch-track-height / --switch-thumb-size 를 갈아 끼운다 */
+  --switch-gap: 8px;
+  --switch-track-padding: 2px;
+  --switch-track-width-sm: 32px;
+  --switch-track-height-sm: 18px;
+  --switch-thumb-size-sm: 14px;
+  --switch-track-width-md: 44px;
+  --switch-track-height-md: 24px;
+  --switch-thumb-size-md: 20px;
+  --switch-track-width-lg: 56px;
+  --switch-track-height-lg: 32px;
+  --switch-thumb-size-lg: 28px;
+
+  /* Switch Color Tokens
+     꺼짐은 배경에 묻히지 않게 secondary-50 트랙, 켜짐은 브랜드 노랑(primary-400).
+     상태는 색만이 아니라 손잡이 위치로도 구분된다 (WCAG 1.4.1) */
+  --color-switch-track: var(--color-background-fifth);
+  --color-switch-track-checked: var(--color-background2-primary-deep);
+  --color-switch-thumb: var(--color-white);
+  --color-switch-text: var(--color-white);
+  --color-switch-focus-ring: var(--color-white);
+  /* @end:switch */
+
   /* @generated:input — specs/input.yaml 의 tokens. 직접 고치지 말 것 */
   /* Input Tokens */
   --color-input-text: var(--color-white);
@@ -316,6 +342,21 @@
   --color-calendar-cell-today-border: var(--color-primary-100);
   --color-calendar-focus-ring: var(--color-white);
   /* @end:calendar */
+
+  /* @generated:date-time-picker — specs/date-time-picker.yaml 의 tokens. 직접 고치지 말 것 */
+  /* DateTimePicker Spacing Tokens
+     시·분 목록 높이는 날짜 그리드 높이에 맞춰 늘어나므로 따로 두지 않는다 */
+  --calendar-time-column-width: 52px;
+  --calendar-confirm-height: 32px;
+  --calendar-confirm-padding-x: 16px;
+
+  /* DateTimePicker Color Tokens */
+  --color-calendar-footer-border: var(--color-border-divider);
+  --color-calendar-footer-text: var(--color-white);
+  --color-calendar-confirm-bg: var(--color-primary-400);
+  --color-calendar-confirm-text: var(--color-black);
+  --color-calendar-time-scrollbar: var(--color-secondary-50);
+  /* @end:date-time-picker */
 
   /* @generated:stack — specs/stack.yaml 의 tokens. 직접 고치지 말 것 */
   /* Stack Spacing Tokens */
