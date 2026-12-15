@@ -1,3 +1,4 @@
+import { clsx } from 'clsx'
 import { useEffect, useRef, useState } from 'react'
 import type { VariantProps } from 'class-variance-authority'
 import { yearPickerVariants } from './YearPicker.gen'
@@ -101,7 +102,7 @@ export function YearPicker({
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         disabled={disabled}
-        className={`yds-calendar-trigger${selectedYear === null ? 'yds-calendar-trigger-empty' : ''}`}
+        className={clsx('yds-calendar-trigger', selectedYear === null && 'yds-calendar-trigger-empty')}
         onClick={toggle}
       >
         {selectedYear !== null ? `${selectedYear}년` : placeholder}
@@ -156,7 +157,11 @@ export function YearPicker({
                   aria-label={`${year}년`}
                   aria-current={isToday ? 'date' : undefined}
                   disabled={year < minYear || year > maxYear}
-                  className={`yds-calendar-cell${isToday ? 'yds-calendar-cell-today' : ''}${selected ? 'yds-calendar-cell-selected' : ''}`}
+                  className={clsx(
+                    'yds-calendar-cell',
+                    isToday && 'yds-calendar-cell-today',
+                    selected && 'yds-calendar-cell-selected',
+                  )}
                   onClick={() => selectYear(year)}
                   onKeyDown={e => handleCellKeyDown(e, index)}
                 >

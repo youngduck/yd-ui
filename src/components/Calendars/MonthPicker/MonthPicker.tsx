@@ -1,3 +1,4 @@
+import { clsx } from 'clsx'
 import { useEffect, useRef, useState } from 'react'
 import type { VariantProps } from 'class-variance-authority'
 import { monthPickerVariants } from './MonthPicker.gen'
@@ -94,7 +95,7 @@ export function MonthPicker({
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         disabled={disabled}
-        className={`yds-calendar-trigger${selected ? '' : 'yds-calendar-trigger-empty'}`}
+        className={clsx('yds-calendar-trigger', !selected && 'yds-calendar-trigger-empty')}
         onClick={toggle}
       >
         {selected ? `${selected.year}년 ${selected.month}월` : placeholder}
@@ -148,7 +149,11 @@ export function MonthPicker({
                   aria-pressed={isSelected}
                   aria-label={`${viewYear}년 ${month}월`}
                   aria-current={isToday ? 'date' : undefined}
-                  className={`yds-calendar-cell${isToday ? 'yds-calendar-cell-today' : ''}${isSelected ? 'yds-calendar-cell-selected' : ''}`}
+                  className={clsx(
+                    'yds-calendar-cell',
+                    isToday && 'yds-calendar-cell-today',
+                    isSelected && 'yds-calendar-cell-selected',
+                  )}
                   onClick={() => selectMonth(month)}
                   onKeyDown={e => handleCellKeyDown(e, index)}
                 >
