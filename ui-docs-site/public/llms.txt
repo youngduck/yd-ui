@@ -29,17 +29,21 @@
 - [Input](https://yds-yd-ui.vercel.app/components/input.html): `variant` (`input`, `search`), `size`, `color` (`white`, `primary-100`, `primary-400`)
 - [NumberInput](https://yds-yd-ui.vercel.app/components/number-input.html): 천 단위 콤마·`min`/`max`/`step`·`prefix`/`suffix`·방향키 증감 지원 숫자 입력
 - [CheckBox](https://yds-yd-ui.vercel.app/components/checkbox.html): `shape` (`square`, `check`) 및 `indeterminate` 지원 체크박스
+- [RadioGroup](https://yds-yd-ui.vercel.app/components/radio-group.html): `shape` (`square` 기본, `circle`), `orientation`, `size` 지원 라디오 그룹 (제어/비제어)
 - [Switch](https://yds-yd-ui.vercel.app/components/switch.html): `size` (`sm`, `md`, `lg`) 즉시 적용 on/off 토글, `role="switch"`·제어/비제어 지원
 - [SelectBox](https://yds-yd-ui.vercel.app/components/selectbox.html): `useSelectBox` 훅 기반 드롭다운 셀렉트(검색·키보드 탐색 지원)
 - [Chips](https://yds-yd-ui.vercel.app/components/chips.html): `variant` (`fill`, `outlined`), `color` (`primary`) 뱃지/태그 컴포넌트
 - [Tabs](https://yds-yd-ui.vercel.app/components/tabs.html): `variant` (`segmented`, `underline`), `size` (`sm`, `md`, `lg`), 키보드 로빙 탭인덱스 지원
 - [Accordion](https://yds-yd-ui.vercel.app/components/accordion.html): `variant` (`outlined`, `filled`) 접기/펼치기 패널
+- [Spinner](https://yds-yd-ui.vercel.app/components/spinner.html): `size` (`sm`, `md`, `lg`, `xl`), `color` (`primary`, `white`, `current`) 회전 로딩 인디케이터
+- [Skeleton](https://yds-yd-ui.vercel.app/components/skeleton.html): `variant` (`text`, `rect`, `circle`), `textSize` (`h1`~`c2r` line-height 1:1 매칭) 로딩 플레이스홀더
 
 ## 레이아웃 (`@youngduck/yd-ui`)
 
 - [Stack](https://yds-yd-ui.vercel.app/components/stack.html): 수직 방향 flex 간격(`sm`, `md`, `lg`) 레이아웃
 - [Inline](https://yds-yd-ui.vercel.app/components/inline.html): 수평 방향 flex 간격 및 정렬 레이아웃
 - [Field](https://yds-yd-ui.vercel.app/components/field.html): 라벨·필수 표시·설명·에러(`role="alert"`) 및 `aria-describedby`/`aria-invalid` 자동 연결 폼 필드 래퍼
+- [Divider](https://yds-yd-ui.vercel.app/components/divider.html): `orientation` (`horizontal`, `vertical`), `variant` (`default`, `subtle`), `label` 지원 구분선
 
 ## 달력 (`@youngduck/yd-ui`)
 

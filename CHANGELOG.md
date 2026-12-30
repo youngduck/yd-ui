@@ -1,3 +1,18 @@
+## [0.28.1] - 2026-12-30
+
+**Branch**: `ui-v0.28.1-기본컴포넌트4종추가`
+### 추가
+- feat: CheckBox와 동일한 사각형 디자인 언어의 RadioGroup 컴포넌트 추가 (`shape`, `orientation`, `size`, 제어/비제어 지원)
+- feat: 타이포그래피 토큰(`textSize`) line-height와 1:1 매칭되는 Skeleton 컴포넌트 추가
+- feat: 골드 20% 트랙·4단계 크기(`sm`~`xl`) 지원 Spinner 컴포넌트 추가
+- feat: 가로·세로·라벨·`subtle` 대비 지원 Divider 컴포넌트 추가
+- docs: AGENTS.md 및 `.agents/skills/yd-ui-release/SKILL.md` 배포·개발 가이드 추가
+
+### 변경
+- docs: 4종 컴포넌트 VitePress 문서, llms.txt, Storybook Overview 및 유닛 테스트 추가
+- chore: v0.28.1 버전 범프
+
+---
 ## [0.27.3] - 2026-12-15
 
 **Branch**: `ui-v0.27.3-스위치추가`

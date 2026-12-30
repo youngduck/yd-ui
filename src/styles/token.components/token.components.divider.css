@@ -1,0 +1,43 @@
+@layer components {
+  .yds-divider {
+    --divider-line-color: var(--color-divider-line);
+    display: flex;
+    align-items: center;
+    color: var(--color-divider-label);
+    font-family: var(--font-yds-wanted);
+    font-size: var(--font-size-yds-c1r);
+  }
+
+  .yds-divider-default {
+    --divider-line-color: var(--color-divider-line);
+  }
+
+  .yds-divider-subtle {
+    --divider-line-color: var(--color-divider-line-subtle);
+  }
+
+  .yds-divider-horizontal {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .yds-divider-horizontal::before,
+  .yds-divider-horizontal::after {
+    content: '';
+    flex: 1;
+    height: var(--divider-thickness);
+    background-color: var(--divider-line-color);
+  }
+
+  .yds-divider-horizontal.yds-divider-plain::after {
+    display: none;
+  }
+
+  .yds-divider-vertical {
+    display: inline-block;
+    width: var(--divider-thickness);
+    align-self: stretch;
+    min-height: 16px;
+    background-color: var(--divider-line-color);
+  }
+}

@@ -1,0 +1,73 @@
+@keyframes yds-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@layer components {
+  .yds-skeleton {
+    display: block;
+    background-color: var(--color-skeleton-base);
+  }
+
+  .yds-skeleton-text {
+    width: 100%;
+    height: var(--line-height-yds-b2);
+    border-radius: 4px;
+  }
+
+  /* 타이포그래피 토큰 line-height 1:1 매칭 (로딩 완료 시 CLS 방지) */
+  .yds-skeleton-text-h1 {
+    height: var(--line-height-yds-h1);
+  }
+  .yds-skeleton-text-h2 {
+    height: var(--line-height-yds-h2);
+  }
+  .yds-skeleton-text-s1 {
+    height: var(--line-height-yds-s1);
+  }
+  .yds-skeleton-text-s2 {
+    height: var(--line-height-yds-s2);
+  }
+  .yds-skeleton-text-b1 {
+    height: var(--line-height-yds-b1);
+  }
+  .yds-skeleton-text-b2 {
+    height: var(--line-height-yds-b2);
+  }
+  .yds-skeleton-text-c1m {
+    height: var(--line-height-yds-c1m);
+  }
+  .yds-skeleton-text-c1r {
+    height: var(--line-height-yds-c1r);
+  }
+  .yds-skeleton-text-c2r {
+    height: var(--line-height-yds-c2r);
+  }
+
+  .yds-skeleton-rect {
+    width: 100%;
+    height: 80px;
+    border-radius: var(--skeleton-border-radius);
+  }
+
+  .yds-skeleton-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+  }
+
+  .yds-skeleton-animated {
+    animation: yds-skeleton-pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .yds-skeleton-animated {
+      animation: none;
+    }
+  }
+}

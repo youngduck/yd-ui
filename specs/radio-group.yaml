@@ -1,0 +1,55 @@
+# RadioGroup 단일 소스. 변형·토큰·Props 표는 여기서만 고친다. 동작은 RadioGroup.tsx 에서 고친다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/components/RadioGroup/RadioGroup.gen.ts  cva · 타입 · Storybook argTypes
+#   src/styles/token.semantic.css                @generated:radio-group 영역의 토큰
+#   ui-docs-site/components/radio-group.md       @generated 영역(Props 표)
+name: RadioGroup
+description: 여러 항목 중 하나만 선택하는 라디오 그룹. 기존 CheckBox와 동일한 사각형 디자인 언어를 기본으로 사용한다.
+source: src/components/RadioGroup/RadioGroup.tsx
+className: yds-radio-group
+variants:
+  orientation:
+    description: 라디오 항목 배치 방향
+    default: vertical
+    options:
+      vertical: yds-radio-group-vertical
+      horizontal: yds-radio-group-horizontal
+  size:
+    description: 라디오 버튼 크기
+    default: md
+    options:
+      sm: yds-radio-group-sm
+      md: yds-radio-group-md
+      lg: yds-radio-group-lg
+  shape:
+    description: 인디케이터 모양 (CheckBox와 통일된 square 기본)
+    default: square
+    options:
+      square: yds-radio-group-square
+      circle: yds-radio-group-circle
+tokens:
+  - group: RadioGroup Tokens
+    vars:
+      --radio-size-sm: 16px
+      --radio-size-md: 20px
+      --radio-size-lg: 24px
+      --radio-dot-size-sm: 8px
+      --radio-dot-size-md: 12px
+      --radio-dot-size-lg: 14px
+      --radio-border-radius: 2px
+      --radio-gap: 6px
+      --radio-group-gap: 12px
+      --color-radio-border: var(--color-border-primary-light)
+      --color-radio-checked-border: var(--color-border-primary-light)
+      --color-radio-dot: var(--color-background2-primary-light)
+      --color-radio-text: var(--color-white)
+      --color-radio-description: var(--color-primary-100)
+      --color-radio-focus-ring: var(--color-primary-50)
+props:
+  - { name: options, type: "RadioOption[]", required: true, description: 선택 가능한 라디오 항목 배열 }
+  - { name: value, type: string, description: 선택된 값 (제어 모드) }
+  - { name: defaultValue, type: string, description: 초기 선택 값 (비제어 모드) }
+  - { name: onValueChange, type: "(value: string) => void", description: 선택 변경 시 호출 }
+  - { name: name, type: string, description: 폼 필드 이름 }
+  - { name: disabled, type: boolean, default: "false", description: 전체 비활성화 }
+  - { name: className, type: string, default: "''", description: 추가 CSS 클래스 }

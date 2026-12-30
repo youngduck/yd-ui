@@ -390,6 +390,55 @@
   --color-field-required-mark: var(--color-error);
   /* @end:field */
 
+  /* @generated:radio-group — specs/radio-group.yaml 의 tokens. 직접 고치지 말 것 */
+  /* RadioGroup Tokens */
+  --radio-size-sm: 16px;
+  --radio-size-md: 20px;
+  --radio-size-lg: 24px;
+  --radio-dot-size-sm: 8px;
+  --radio-dot-size-md: 12px;
+  --radio-dot-size-lg: 14px;
+  --radio-border-radius: 2px;
+  --radio-gap: 6px;
+  --radio-group-gap: 12px;
+  --color-radio-border: var(--color-border-primary-light);
+  --color-radio-checked-border: var(--color-border-primary-light);
+  --color-radio-dot: var(--color-background2-primary-light);
+  --color-radio-text: var(--color-white);
+  --color-radio-description: var(--color-primary-100);
+  --color-radio-focus-ring: var(--color-primary-50);
+  /* @end:radio-group */
+
+  /* @generated:spinner — specs/spinner.yaml 의 tokens. 직접 고치지 말 것 */
+  /* Spinner Tokens */
+  --spinner-size-sm: 16px;
+  --spinner-size-md: 24px;
+  --spinner-size-lg: 36px;
+  --spinner-size-xl: 48px;
+  --spinner-border-width-sm: 2px;
+  --spinner-border-width-md: 3px;
+  --spinner-border-width-lg: 4px;
+  --spinner-border-width-xl: 4px;
+  --color-spinner-track: rgba(233, 190, 17, 0.2);
+  --color-spinner-track-white: rgba(255, 255, 255, 0.2);
+  --color-spinner-primary: var(--color-primary-400);
+  --color-spinner-white: var(--color-white);
+  /* @end:spinner */
+
+  /* @generated:skeleton — specs/skeleton.yaml 의 tokens. 직접 고치지 말 것 */
+  /* Skeleton Tokens */
+  --color-skeleton-base: rgba(255, 255, 255, 0.08);
+  --skeleton-border-radius: var(--yds-border-radius);
+  /* @end:skeleton */
+
+  /* @generated:divider — specs/divider.yaml 의 tokens. 직접 고치지 말 것 */
+  /* Divider Tokens */
+  --color-divider-line: var(--color-border-divider);
+  --color-divider-line-subtle: rgba(255, 255, 255, 0.08);
+  --color-divider-label: var(--color-primary-100);
+  --divider-thickness: 1px;
+  /* @end:divider */
+
   /* Z-index Tokens */
   --z-index-select-box-dropdown: 1000;
   --z-index-calendar-panel: 1000;

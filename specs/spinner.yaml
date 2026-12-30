@@ -1,0 +1,43 @@
+# Spinner 단일 소스. 변형·토큰·Props 표는 여기서만 고친다. 동작은 Spinner.tsx 에서 고친다.
+# 고친 뒤 `pnpm specs` → 아래 파일이 다시 만들어진다 (직접 고치면 `pnpm build` 가 실패한다).
+#   src/components/Spinner/Spinner.gen.ts  cva · 타입 · Storybook argTypes
+#   src/styles/token.semantic.css          @generated:spinner 영역의 토큰
+#   ui-docs-site/components/spinner.md     @generated 영역(Props 표)
+name: Spinner
+description: 비동기 작업이 진행 중임을 알리는 회전 로딩 인디케이터.
+source: src/components/Spinner/Spinner.tsx
+className: yds-spinner
+variants:
+  size:
+    description: 스피너 크기
+    default: md
+    options:
+      sm: yds-spinner-sm
+      md: yds-spinner-md
+      lg: yds-spinner-lg
+      xl: yds-spinner-xl
+  color:
+    description: 스피너 색상
+    default: primary
+    options:
+      primary: yds-spinner-primary
+      white: yds-spinner-white
+      current: yds-spinner-current
+tokens:
+  - group: Spinner Tokens
+    vars:
+      --spinner-size-sm: 16px
+      --spinner-size-md: 24px
+      --spinner-size-lg: 36px
+      --spinner-size-xl: 48px
+      --spinner-border-width-sm: 2px
+      --spinner-border-width-md: 3px
+      --spinner-border-width-lg: 4px
+      --spinner-border-width-xl: 4px
+      --color-spinner-track: rgba(233, 190, 17, 0.2)
+      --color-spinner-track-white: rgba(255, 255, 255, 0.2)
+      --color-spinner-primary: var(--color-primary-400)
+      --color-spinner-white: var(--color-white)
+props:
+  - { name: label, type: string, default: "'로딩 중'", description: 스크린 리더용 상태 라벨 }
+  - { name: className, type: string, default: "''", description: 추가 CSS 클래스 }
