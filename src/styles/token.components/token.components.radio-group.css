@@ -1,0 +1,102 @@
+@layer components {
+  .yds-radio-group {
+    --radio-size: var(--radio-size-md);
+    --radio-dot-size: var(--radio-dot-size-md);
+    display: flex;
+    gap: var(--radio-group-gap);
+  }
+
+  .yds-radio-group-vertical {
+    flex-direction: column;
+  }
+
+  .yds-radio-group-horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .yds-radio-group-sm {
+    --radio-size: var(--radio-size-sm);
+    --radio-dot-size: var(--radio-dot-size-sm);
+  }
+
+  .yds-radio-group-lg {
+    --radio-size: var(--radio-size-lg);
+    --radio-dot-size: var(--radio-dot-size-lg);
+  }
+
+  .yds-radio-item {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--radio-gap);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .yds-radio-item-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .yds-radio-indicator {
+    position: relative;
+    flex-shrink: 0;
+    margin-top: 2px;
+    width: var(--radio-size);
+    height: var(--radio-size);
+    border-radius: var(--radio-border-radius);
+    border: var(--yds-border-width) solid var(--color-radio-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s ease;
+  }
+
+  .yds-radio-dot {
+    width: var(--radio-dot-size);
+    height: var(--radio-dot-size);
+    border-radius: 1px;
+    background-color: var(--color-radio-dot);
+    transform: scale(0);
+    transition: transform 0.15s ease;
+  }
+
+  .yds-radio-group-circle .yds-radio-indicator,
+  .yds-radio-group-circle .yds-radio-dot {
+    border-radius: 9999px;
+  }
+
+  .yds-radio-input:checked + .yds-radio-indicator {
+    border-color: var(--color-radio-checked-border);
+  }
+
+  .yds-radio-input:checked + .yds-radio-indicator .yds-radio-dot {
+    transform: scale(1);
+  }
+
+  .yds-radio-input:focus-visible + .yds-radio-indicator {
+    box-shadow: 0 0 0 2px var(--color-radio-focus-ring);
+  }
+
+  .yds-radio-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .yds-radio-label {
+    font-size: var(--font-size-yds-b2);
+    line-height: var(--line-height-yds-b2);
+    font-weight: var(--font-weight-yds-b2);
+    font-family: var(--font-yds-wanted);
+    color: var(--color-radio-text);
+  }
+
+  .yds-radio-description {
+    font-size: var(--font-size-yds-c1r);
+    line-height: var(--line-height-yds-c1r);
+    font-family: var(--font-yds-wanted);
+    color: var(--color-radio-description);
+  }
+}
